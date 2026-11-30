@@ -1,0 +1,228 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: #fff;
+  font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 80px;
+  padding: 0 20px;
+  background: #3f51b5;
+  flex-shrink: 0;
+}
+
+.logo {
+  border-radius: 4px;
+}
+
+.title {
+  margin: 0;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.48px;
+}
+
+.hospital-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid #cac4d0;
+  border-radius: 8px;
+  color: #fff;
+  font: 500 14px/20px Roboto, sans-serif;
+  letter-spacing: 0.1px;
+}
+
+.user {
+  display: flex;
+  flex: 1;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-text {
+  color: #fff;
+  font: 600 13px/1.2 'Roboto Mono', monospace;
+  letter-spacing: -0.26px;
+}
+
+.layout {
+  display: flex;
+  flex: 1;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 210px;
+  min-width: 200px;
+  padding-top: 5px;
+  background: #343a40;
+  flex-shrink: 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px 0 15px;
+  border: 0;
+  border-radius: 8px;
+  background: #343a40;
+  color: #fff;
+  font: 500 14px/20px Roboto, sans-serif;
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  text-align: left;
+
+  svg {
+    fill: #fff;
+    flex-shrink: 0;
+    margin: 0 2px;
+  }
+
+  &.active {
+    background: #e8eaf6;
+    color: #000;
+
+    svg {
+      fill: #000;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -2px;
+  }
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.network {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  p {
+    margin: 0;
+    color: #000;
+    font-size: 16px;
+  }
+}
+
+.menu-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background: #4758b8;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 48px;
+  padding-right: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.01);
+  border-radius: 4px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+
+  .accent {
+    align-self: stretch;
+    width: 10px;
+    border-radius: 4px 0 0 4px;
+    background: #ff4081;
+  }
+
+  h2 {
+    margin: 0;
+    color: #000;
+    font: 400 14px/24px Roboto, sans-serif;
+    letter-spacing: 0.5px;
+  }
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 370px;
+  padding: 25px;
+  box-sizing: border-box;
+  border-radius: 7px;
+}
+
+.inner-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  padding: 0 10px;
+  border-radius: 7px;
+
+  h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+
+.enter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 7px;
+  color: #fff;
+  font: 600 16px Inter, sans-serif;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 800px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .card {
+    width: 100%;
+  }
+}

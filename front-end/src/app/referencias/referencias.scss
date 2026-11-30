@@ -1,0 +1,99 @@
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.2),
+    0 2px 2px rgba(0, 0, 0, 0.14),
+    0 1px 5px rgba(0, 0, 0, 0.12);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Roboto, sans-serif;
+
+  th {
+    height: 67px;
+    padding: 10px 16px;
+    background: #3f51b5;
+    color: #fff;
+    font: 700 12px/20px Roboto, sans-serif;
+    letter-spacing: 0.4px;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  td {
+    height: 48px;
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    color: rgba(0, 0, 0, 0.87);
+    font: 400 14px/20px Roboto, sans-serif;
+    letter-spacing: 0.25px;
+  }
+
+  tr.highlight td {
+    background: #fff3cd;
+    font-size: 10px;
+    line-height: 15px;
+  }
+}
+
+.options-btn {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid #856404;
+  }
+}
+
+.table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 34px;
+  height: 58px;
+  padding: 0 8px;
+  background: #fff;
+  color: rgba(0, 0, 0, 0.87);
+  font: 400 12px/20px Roboto, sans-serif;
+  letter-spacing: 0.4px;
+
+  select {
+    width: 40px;
+    border: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.42);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  button {
+    display: flex;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: rgba(0, 0, 0, 0.54);
+    cursor: pointer;
+
+    &:disabled {
+      color: rgba(0, 0, 0, 0.26);
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #3f51b5;
+    }
+  }
+}

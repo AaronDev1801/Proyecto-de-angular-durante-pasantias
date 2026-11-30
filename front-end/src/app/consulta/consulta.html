@@ -1,0 +1,278 @@
+<header class="topbar">
+  <img
+    ngSrc="https://api.builder.io/api/v1/image/assets/TEMP/cfaeef00c74844646cc29c8646f6e113b26f6b42?width=100"
+    width="50"
+    height="30"
+    alt="Vital"
+    class="logo"
+  />
+  <h1 class="title">Modulo de Medicina Natural |</h1>
+  <span class="hospital-chip">HOSPITAL ANTONIO LENIN FONSECA</span>
+  <div class="user">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span class="user-text">ROL: ADMINISTRADOR | DEVUSER</span>
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path
+        d="M16.6668 17.5V15.8333C16.6668 14.9493 16.3156 14.1014 15.6905 13.4763C15.0654 12.8512 14.2176 12.5 13.3335 12.5H6.66683C5.78277 12.5 4.93493 12.8512 4.30981 13.4763C3.68469 14.1014 3.3335 14.9493 3.3335 15.8333V17.5M13.3335 5.83333C13.3335 7.67428 11.8411 9.16667 10.0002 9.16667C8.15921 9.16667 6.66683 7.67428 6.66683 5.83333C6.66683 3.99238 8.15921 2.5 10.0002 2.5C11.8411 2.5 13.3335 3.99238 13.3335 5.83333Z"
+        stroke="white"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Principal">
+    <button
+      type="button"
+      class="nav-item"
+      [class.active]="activeNav() === homeItem.label"
+      [attr.aria-current]="activeNav() === homeItem.label ? 'page' : null"
+      (click)="select(homeItem.label)"
+    >
+      <svg width="14" height="16" [attr.viewBox]="homeItem.viewBox" aria-hidden="true">
+        <path [attr.d]="homeItem.path" />
+      </svg>
+      <span>{{ homeItem.label }}</span>
+    </button>
+    @for (item of navItems; track item.label) {
+      <button
+        type="button"
+        class="nav-item"
+        [class.active]="activeNav() === item.label"
+        [attr.aria-current]="activeNav() === item.label ? 'page' : null"
+        (click)="select(item.label)"
+      >
+        <svg width="15" height="15" [attr.viewBox]="item.viewBox" aria-hidden="true">
+          <path [attr.d]="item.path" />
+        </svg>
+        <span>{{ item.label }}</span>
+      </button>
+    }
+  </nav>
+
+  <main class="body">
+    <div class="network">
+      <span class="menu-btn" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M3 12H21M3 6H21M3 18H21" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <p>
+        <strong>RED DE SERVICIO:</strong>
+        SILAIS MANAGUA, HOSPITAL ANTONIO LENIN FONSECA, MANAGUA, MANAGUA
+      </p>
+    </div>
+
+    <div class="page-title">
+      <span class="accent"></span>
+      <h2>Buzón de consulta</h2>
+    </div>
+
+    <section class="panel" aria-label="Filtros de consulta">
+      <div class="row">
+        @for (field of admissionFields(); track $index) {
+          <div class="field">
+            <select
+              class="control"
+              [id]="field.id"
+              [value]="field.value"
+              (change)="setEstado($index, $any($event.target).value)"
+            >
+              <option value=""></option>
+              @for (option of field.options; track option) {
+                <option [value]="option" [selected]="option === field.value">{{ option }}</option>
+              }
+            </select>
+            <label class="label floating" [for]="field.id">{{ field.label }}</label>
+            <svg class="trail" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 15L7 10H17L12 15Z" fill="#49454F" />
+            </svg>
+          </div>
+        }
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <svg class="lead" width="24" height="24" viewBox="3 3 18 18" aria-hidden="true">
+            <path
+              d="M12 21C9.7 21 7.69583 20.2375 5.9875 18.7125C4.27917 17.1875 3.3 15.2833 3.05 13H5.1C5.33333 14.7333 6.10417 16.1667 7.4125 17.3C8.72083 18.4333 10.25 19 12 19C13.95 19 15.6042 18.3208 16.9625 16.9625C18.3208 15.6042 19 13.95 19 12C19 10.05 18.3208 8.39583 16.9625 7.0375C15.6042 5.67917 13.95 5 12 5C10.85 5 9.775 5.26667 8.775 5.8C7.775 6.33333 6.93333 7.06667 6.25 8H9V10H3V4H5V6.35C5.85 5.28333 6.8875 4.45833 8.1125 3.875C9.3375 3.29167 10.6333 3 12 3C13.25 3 14.4208 3.2375 15.5125 3.7125C16.6042 4.1875 17.5542 4.82917 18.3625 5.6375C19.1708 6.44583 19.8125 7.39583 20.2875 8.4875C20.7625 9.57917 21 10.75 21 12C21 13.25 20.7625 14.4208 20.2875 15.5125C19.8125 16.6042 19.1708 17.5542 18.3625 18.3625C17.5542 19.1708 16.6042 19.8125 15.5125 20.2875C14.4208 20.7625 13.25 21 12 21ZM14.8 16.2L11 12.4V7H13V11.6L16.2 14.8L14.8 16.2Z"
+              fill="#424242"
+            />
+          </svg>
+          <input class="control has-lead has-trail" id="fecha-inicio" type="date" />
+          <label class="label floating lead-label" for="fecha-inicio">Fecha inicio admisión</label>
+          <svg class="trail" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#calendar" />
+          </svg>
+        </div>
+        <div class="field">
+          <svg class="lead" width="24" height="24" viewBox="3 3 18 18" aria-hidden="true">
+            <path
+              d="M12 21C9.7 21 7.69583 20.2375 5.9875 18.7125C4.27917 17.1875 3.3 15.2833 3.05 13H5.1C5.33333 14.7333 6.10417 16.1667 7.4125 17.3C8.72083 18.4333 10.25 19 12 19C13.95 19 15.6042 18.3208 16.9625 16.9625C18.3208 15.6042 19 13.95 19 12C19 10.05 18.3208 8.39583 16.9625 7.0375C15.6042 5.67917 13.95 5 12 5C10.85 5 9.775 5.26667 8.775 5.8C7.775 6.33333 6.93333 7.06667 6.25 8H9V10H3V4H5V6.35C5.85 5.28333 6.8875 4.45833 8.1125 3.875C9.3375 3.29167 10.6333 3 12 3C13.25 3 14.4208 3.2375 15.5125 3.7125C16.6042 4.1875 17.5542 4.82917 18.3625 5.6375C19.1708 6.44583 19.8125 7.39583 20.2875 8.4875C20.7625 9.57917 21 10.75 21 12C21 13.25 20.7625 14.4208 20.2875 15.5125C19.8125 16.6042 19.1708 17.5542 18.3625 18.3625C17.5542 19.1708 16.6042 19.8125 15.5125 20.2875C14.4208 20.7625 13.25 21 12 21ZM14.8 16.2L11 12.4V7H13V11.6L16.2 14.8L14.8 16.2Z"
+              fill="#424242"
+            />
+          </svg>
+          <input class="control has-lead has-trail" id="fecha-fin" type="date" />
+          <label class="label floating lead-label" for="fecha-fin">Fecha fin admisión</label>
+          <svg class="trail" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#calendar" />
+          </svg>
+        </div>
+        @for (field of yesNoFields; track field.id) {
+          <div class="field">
+            <select class="control" [id]="field.id" [attr.aria-label]="field.label">
+              <option value="" selected></option>
+              @for (option of field.options; track option) {
+                <option [value]="option">{{ option }}</option>
+              }
+            </select>
+            <span class="label inline" aria-hidden="true">{{ field.label }}</span>
+            <svg class="trail" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 15L7 10H17L12 15Z" fill="#49454F" />
+            </svg>
+          </div>
+        }
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <select class="control" [id]="sexField.id" [attr.aria-label]="sexField.label">
+            <option value="" selected></option>
+            @for (option of sexField.options; track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+          <span class="label inline" aria-hidden="true">{{ sexField.label }}</span>
+          <svg class="trail" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15L7 10H17L12 15Z" fill="#49454F" />
+          </svg>
+        </div>
+        <div class="field">
+          <input class="control" id="personal" type="text" placeholder="Personal de salud" />
+          <svg class="trail" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#search" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn primary">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M14 14L11.1 11.1M12.6667 7.33333C12.6667 10.2789 10.2789 12.6667 7.33333 12.6667C4.38781 12.6667 2 10.2789 2 7.33333C2 4.38781 4.38781 2 7.33333 2C10.2789 2 12.6667 4.38781 12.6667 7.33333Z" stroke="#F5F5F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Buscar
+        </button>
+        <button type="button" class="btn danger" (click)="clear()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 3.99998H3.33333M3.33333 3.99998H14M3.33333 3.99998V13.3333C3.33333 13.6869 3.47381 14.0261 3.72386 14.2761C3.97391 14.5262 4.31304 14.6666 4.66667 14.6666H11.3333C11.687 14.6666 12.0261 14.5262 12.2761 14.2761C12.5262 14.0261 12.6667 13.6869 12.6667 13.3333V3.99998M5.33333 3.99998V2.66665C5.33333 2.31302 5.47381 1.97389 5.72386 1.72384C5.97391 1.47379 6.31304 1.33331 6.66667 1.33331H9.33333C9.68696 1.33331 10.0261 1.47379 10.2761 1.72384C10.5262 1.97389 10.6667 2.31302 10.6667 2.66665V3.99998" stroke="#F5F5F5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Limpiar
+        </button>
+      </div>
+
+      <div class="field full">
+        <input
+          class="control"
+          type="search"
+          placeholder="Buscar coincidencias"
+          aria-label="Buscar coincidencias"
+          [value]="searchText()"
+          (input)="searchText.set($any($event.target).value)"
+        />
+        <svg class="trail" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#search" />
+        </svg>
+      </div>
+
+      <article class="record">
+        <div class="record-main">
+          <div class="record-top">
+            <img
+              ngSrc="https://api.builder.io/api/v1/image/assets/TEMP/9eba8055fa5b402473bbc421eecf9933bee5326d?width=150"
+              width="75"
+              height="75"
+              alt="Foto del paciente"
+              class="avatar"
+            />
+            <div class="col sheet">
+              <span class="strong">NO. HOJA</span>
+              <span class="strong">21550</span>
+            </div>
+            <div class="col">
+              <span>Fecha Ingreso</span>
+              <span class="strong">02/06/2026</span>
+              <span class="strong">04:09 p.m</span>
+            </div>
+            <div class="col patient">
+              <p class="name">
+                <span class="strong">JOHARDY ELIEZER SILVA ZAMORA</span> - <span class="strong age">28 Años</span>
+              </p>
+              <div class="ids">
+                <span class="chip">
+                  <span class="strong">001JESZM28099701</span>
+                  <button type="button" class="icon-btn" aria-label="Copiar código">
+                    <svg width="20" height="20" viewBox="-3 -2 20 20" fill="#20267B" aria-hidden="true">
+                      <path d="M5 13.3333C4.54167 13.3333 4.14931 13.1701 3.82292 12.8438C3.49653 12.5174 3.33333 12.125 3.33333 11.6667V1.66667C3.33333 1.20833 3.49653 0.815972 3.82292 0.489583C4.14931 0.163194 4.54167 0 5 0H12.5C12.9583 0 13.3507 0.163194 13.6771 0.489583C14.0035 0.815972 14.1667 1.20833 14.1667 1.66667V11.6667C14.1667 12.125 14.0035 12.5174 13.6771 12.8438C13.3507 13.1701 12.9583 13.3333 12.5 13.3333H5ZM5 11.6667H12.5V1.66667H5V11.6667ZM1.66667 16.6667C1.20833 16.6667 0.815972 16.5035 0.489583 16.1771C0.163194 15.8507 0 15.4583 0 15V3.33333H1.66667V15H10.8333V16.6667H1.66667Z" />
+                    </svg>
+                  </button>
+                </span>
+                <span class="chip">
+                  <svg width="20" height="20" viewBox="-2 -3 20 20" fill="#20267B" aria-hidden="true">
+                    <path d="M10 7.5H14.1667V5.83333H10V7.5ZM10 5H14.1667V3.33333H10V5ZM2.5 10H9.16667V9.54167C9.16667 8.91667 8.86111 8.42014 8.25 8.05208C7.63889 7.68403 6.83333 7.5 5.83333 7.5C4.83333 7.5 4.02778 7.68403 3.41667 8.05208C2.80556 8.42014 2.5 8.91667 2.5 9.54167V10ZM7.01042 6.17708C7.33681 5.85069 7.5 5.45833 7.5 5C7.5 4.54167 7.33681 4.14931 7.01042 3.82292C6.68403 3.49653 6.29167 3.33333 5.83333 3.33333C5.375 3.33333 4.98264 3.49653 4.65625 3.82292C4.32986 4.14931 4.16667 4.54167 4.16667 5C4.16667 5.45833 4.32986 5.85069 4.65625 6.17708C4.98264 6.50347 5.375 6.66667 5.83333 6.66667C6.29167 6.66667 6.68403 6.50347 7.01042 6.17708ZM1.66667 13.3333C1.20833 13.3333 0.815972 13.1701 0.489583 12.8438C0.163194 12.5174 0 12.125 0 11.6667V1.66667C0 1.20833 0.163194 0.815972 0.489583 0.489583C0.815972 0.163194 1.20833 0 1.66667 0H15C15.4583 0 15.8507 0.163194 16.1771 0.489583C16.5035 0.815972 16.6667 1.20833 16.6667 1.66667V11.6667C16.6667 12.125 16.5035 12.5174 16.1771 12.8438C15.8507 13.1701 15.4583 13.3333 15 13.3333H1.66667ZM1.66667 11.6667H15V1.66667H1.66667V11.6667Z" />
+                  </svg>
+                  <span class="strong">0012809970013Y</span>
+                </span>
+                <span class="strong">Hombre</span>
+              </div>
+              <div class="flags">
+                <span>Signos vitales: <span class="badge gray">NO</span></span>
+                <span>Codificado CIE: <span class="badge gray">NO</span></span>
+              </div>
+            </div>
+            <div class="col doctor">
+              <span>Especialidad: <span class="strong">FISIOTERAPIA</span></span>
+              <span>Médico: <span class="strong">Giraldo Paez Rodriguez</span> (12345)</span>
+            </div>
+          </div>
+          <div class="record-bottom">
+            <span class="badge green">ADMISIONADO</span>
+            <span>Barrio: <span class="strong">1 DE MAYO</span></span>
+            <span>Distrito: <span class="strong">UNO</span></span>
+            <span>Sector: <span class="strong">FCO. BUITRAGO - SECTOR 22</span></span>
+            <span class="motive"><span class="strong">Motivo:</span> Lorem Ipsum</span>
+          </div>
+        </div>
+        <button type="button" class="more" aria-label="Más opciones">
+          <svg width="50" height="50" viewBox="0 0 50 50" aria-hidden="true">
+            <rect width="50" height="50" rx="25" fill="#E2DDEE" />
+            <circle cx="25" cy="11" r="3.5" fill="#3D4EAE" />
+            <circle cx="25" cy="25" r="3.5" fill="#3D4EAE" />
+            <circle cx="25" cy="39" r="3.5" fill="#3D4EAE" />
+          </svg>
+        </button>
+      </article>
+    </section>
+  </main>
+</div>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <defs>
+    <symbol id="search" viewBox="0 0 24 24">
+      <path
+        d="M19.6 21L13.3 14.7C12.8 15.1 12.225 15.4167 11.575 15.65C10.925 15.8833 10.2333 16 9.5 16C7.68333 16 6.14583 15.3708 4.8875 14.1125C3.62917 12.8542 3 11.3167 3 9.5C3 7.68333 3.62917 6.14583 4.8875 4.8875C6.14583 3.62917 7.68333 3 9.5 3C11.3167 3 12.8542 3.62917 14.1125 4.8875C15.3708 6.14583 16 7.68333 16 9.5C16 10.2333 15.8833 10.925 15.65 11.575C15.4167 12.225 15.1 12.8 14.7 13.3L21 19.6L19.6 21ZM9.5 14C10.75 14 11.8125 13.5625 12.6875 12.6875C13.5625 11.8125 14 10.75 14 9.5C14 8.25 13.5625 7.1875 12.6875 6.3125C11.8125 5.4375 10.75 5 9.5 5C8.25 5 7.1875 5.4375 6.3125 6.3125C5.4375 7.1875 5 8.25 5 9.5C5 10.75 5.4375 11.8125 6.3125 12.6875C7.1875 13.5625 8.25 14 9.5 14Z"
+        fill="#1D1B20"
+      />
+    </symbol>
+    <symbol id="calendar" viewBox="0 0 24 24">
+      <path
+        d="M5 22C4.45 22 3.97917 21.8042 3.5875 21.4125C3.19583 21.0208 3 20.55 3 20V6C3 5.45 3.19583 4.97917 3.5875 4.5875C3.97917 4.19583 4.45 4 5 4H6V2H8V4H16V2H18V4H19C19.55 4 20.0208 4.19583 20.4125 4.5875C20.8042 4.97917 21 5.45 21 6V20C21 20.55 20.8042 21.0208 20.4125 21.4125C20.0208 21.8042 19.55 22 19 22H5ZM5 20H19V10H5V20ZM5 8H19V6H5V8Z"
+        fill="#424242"
+      />
+    </symbol>
+  </defs>
+</svg>

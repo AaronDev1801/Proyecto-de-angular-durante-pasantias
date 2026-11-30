@@ -1,0 +1,95 @@
+<header class="topbar">
+  <img
+    ngSrc="https://api.builder.io/api/v1/image/assets/TEMP/cfaeef00c74844646cc29c8646f6e113b26f6b42?width=100"
+    width="50"
+    height="30"
+    alt="Vital"
+    class="logo"
+  />
+  <h1 class="title">Modulo de Medicina Natural |</h1>
+  <span class="hospital-chip">HOSPITAL ANTONIO LENIN FONSECA</span>
+  <div class="user">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span class="user-text">ROL: ADMINISTRADOR | DEVUSER</span>
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path
+        d="M16.6668 17.5V15.8333C16.6668 14.9493 16.3156 14.1014 15.6905 13.4763C15.0654 12.8512 14.2176 12.5 13.3335 12.5H6.66683C5.78277 12.5 4.93493 12.8512 4.30981 13.4763C3.68469 14.1014 3.3335 14.9493 3.3335 15.8333V17.5M13.3335 5.83333C13.3335 7.67428 11.8411 9.16667 10.0002 9.16667C8.15921 9.16667 6.66683 7.67428 6.66683 5.83333C6.66683 3.99238 8.15921 2.5 10.0002 2.5C11.8411 2.5 13.3335 3.99238 13.3335 5.83333Z"
+        stroke="white"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Principal">
+    <button
+      type="button"
+      class="nav-item"
+      [class.active]="activeNav() === homeItem.label"
+      [attr.aria-current]="activeNav() === homeItem.label ? 'page' : null"
+      (click)="select(homeItem.label)"
+    >
+      <svg width="14" height="16" [attr.viewBox]="homeItem.viewBox" aria-hidden="true">
+        <path [attr.d]="homeItem.path" />
+      </svg>
+      <span>{{ homeItem.label }}</span>
+    </button>
+    @for (item of navItems; track item.label) {
+      <button
+        type="button"
+        class="nav-item"
+        [class.active]="activeNav() === item.label"
+        [attr.aria-current]="activeNav() === item.label ? 'page' : null"
+        (click)="select(item.label)"
+      >
+        <svg width="15" height="15" [attr.viewBox]="item.viewBox" aria-hidden="true">
+          <path [attr.d]="item.path" />
+        </svg>
+        <span>{{ item.label }}</span>
+      </button>
+    }
+  </nav>
+
+  <main class="body">
+    <div class="network">
+      <span class="menu-btn" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M3 12H21M3 6H21M3 18H21" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <p>
+        <strong>RED DE SERVICIO:</strong>
+        SILAIS MANAGUA, HOSPITAL ANTONIO LENIN FONSECA, MANAGUA, MANAGUA
+      </p>
+    </div>
+
+    <div class="page-title">
+      <span class="accent"></span>
+      <h2>Inicio</h2>
+    </div>
+
+    <div class="cards">
+      @for (card of cards; track card.title) {
+        <section class="card" [style.background]="card.color">
+          <div class="inner-card" [style.background]="card.innerColor">
+            <h3>{{ card.title }}</h3>
+            <svg width="35" height="35" viewBox="0 0 35 35" fill="white" aria-hidden="true">
+              <path [attr.d]="cardIconPath" />
+            </svg>
+          </div>
+          <button type="button" class="enter" [style.background]="card.color">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M16.6666 5L7.49992 14.1667L3.33325 10" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>ENTRAR</span>
+          </button>
+        </section>
+      }
+    </div>
+  </main>
+</div>
