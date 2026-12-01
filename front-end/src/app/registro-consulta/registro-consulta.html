@@ -1,0 +1,229 @@
+<header class="topbar">
+  <img
+    ngSrc="https://api.builder.io/api/v1/image/assets/TEMP/cfaeef00c74844646cc29c8646f6e113b26f6b42?width=100"
+    width="50"
+    height="30"
+    alt="Vital"
+    class="logo"
+  />
+  <h1 class="title">Modulo de Medicina Natural |</h1>
+  <span class="hospital-chip">HOSPITAL ANTONIO LENIN FONSECA</span>
+  <div class="user">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span class="user-text">ROL: ADMINISTRADOR | DEVUSER</span>
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path
+        d="M16.6668 17.5V15.8333C16.6668 14.9493 16.3156 14.1014 15.6905 13.4763C15.0654 12.8512 14.2176 12.5 13.3335 12.5H6.66683C5.78277 12.5 4.93493 12.8512 4.30981 13.4763C3.68469 14.1014 3.3335 14.9493 3.3335 15.8333V17.5M13.3335 5.83333C13.3335 7.67428 11.8411 9.16667 10.0002 9.16667C8.15921 9.16667 6.66683 7.67428 6.66683 5.83333C6.66683 3.99238 8.15921 2.5 10.0002 2.5C11.8411 2.5 13.3335 3.99238 13.3335 5.83333Z"
+        stroke="white"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Principal">
+    <button
+      type="button"
+      class="nav-item"
+      [class.active]="activeNav() === homeItem.label"
+      [attr.aria-current]="activeNav() === homeItem.label ? 'page' : null"
+      (click)="select(homeItem.label)"
+    >
+      <svg width="14" height="16" [attr.viewBox]="homeItem.viewBox" aria-hidden="true">
+        <path [attr.d]="homeItem.path" />
+      </svg>
+      <span>{{ homeItem.label }}</span>
+    </button>
+    @for (item of navItems; track item.label) {
+      <button
+        type="button"
+        class="nav-item"
+        [class.active]="activeNav() === item.label"
+        [attr.aria-current]="activeNav() === item.label ? 'page' : null"
+        (click)="select(item.label)"
+      >
+        <svg width="15" height="15" [attr.viewBox]="item.viewBox" aria-hidden="true">
+          <path [attr.d]="item.path" />
+        </svg>
+        <span>{{ item.label }}</span>
+      </button>
+    }
+  </nav>
+
+  <main class="body">
+    <div class="network">
+      <span class="menu-btn" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M3 12H21M3 6H21M3 18H21" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <p>
+        <strong>RED DE SERVICIO:</strong>
+        SILAIS MANAGUA, HOSPITAL ANTONIO LENIN FONSECA, MANAGUA, MANAGUA
+      </p>
+    </div>
+
+    <div class="page-title">
+      <span class="accent"></span>
+      <h2>Registro de consulta</h2>
+    </div>
+
+    <div class="section-head">
+      <h3 class="section-title">
+        <svg width="24" height="24" viewBox="0 0 19 18" fill="#3f51b5" aria-hidden="true">
+          <path
+            d="M2 16V2V6.475V6V16ZM4 10H9.525C9.55833 9.63333 9.64167 9.28333 9.775 8.95C9.90833 8.61667 10.075 8.3 10.275 8H4V10ZM4 14H7.925C8.20833 13.6667 8.53333 13.3958 8.9 13.1875C9.26667 12.9792 9.65 12.8083 10.05 12.675C9.98333 12.575 9.925 12.4667 9.875 12.35C9.825 12.2333 9.78333 12.1167 9.75 12H4V14ZM4 6H14V4H4V6ZM2 18C1.45 18 0.979167 17.8042 0.5875 17.4125C0.195833 17.0208 0 16.55 0 16V2C0 1.45 0.195833 0.979167 0.5875 0.5875C0.979167 0.195833 1.45 0 2 0H16C16.55 0 17.0208 0.195833 17.4125 0.5875C17.8042 0.979167 18 1.45 18 2V8.45C17.7667 8.01667 17.4833 7.63333 17.15 7.3C16.8167 6.96667 16.4333 6.69167 16 6.475V2H2V16H7.05C7.03333 16.1 7.02083 16.2 7.0125 16.3C7.00417 16.4 7 16.5 7 16.6V18H2ZM12.225 12.275C11.7417 11.7917 11.5 11.2 11.5 10.5C11.5 9.8 11.7417 9.20833 12.225 8.725C12.7083 8.24167 13.3 8 14 8C14.7 8 15.2917 8.24167 15.775 8.725C16.2583 9.20833 16.5 9.8 16.5 10.5C16.5 11.2 16.2583 11.7917 15.775 12.275C15.2917 12.7583 14.7 13 14 13C13.3 13 12.7083 12.7583 12.225 12.275ZM9 18V16.6C9 16.2 9.10417 15.8292 9.3125 15.4875C9.52083 15.1458 9.81667 14.9 10.2 14.75C10.8 14.5 11.4208 14.3125 12.0625 14.1875C12.7042 14.0625 13.35 14 14 14C14.65 14 15.2958 14.0625 15.9375 14.1875C16.5792 14.3125 17.2 14.5 17.8 14.75C18.1833 14.9 18.4792 15.1458 18.6875 15.4875C18.8958 15.8292 19 16.2 19 16.6V18H9Z"
+          />
+        </svg>
+        Información del paciente
+      </h3>
+      <span class="sheet-badge">No. Hoja: {{ sheetNumber }}</span>
+    </div>
+
+    <section class="patient-card" aria-label="Información del paciente">
+      <div class="patient-main">
+        <div class="avatar-col">
+          <div class="avatar-box">
+            <img
+              ngSrc="https://api.builder.io/api/v1/image/assets/TEMP/34695b0bbf5e20c91ed516047004ce9aa8160ef2?width=300"
+              width="150"
+              height="150"
+              alt="Foto del paciente"
+            />
+          </div>
+          <div class="expediente">
+            <span class="expediente-label">Expediente Único:</span>
+            <span class="expediente-value">
+              {{ expediente }}
+              <button type="button" class="copy-btn" aria-label="Copiar expediente único" (click)="copyExpediente()">
+                <svg width="20" height="20" viewBox="-3 -2 20 20" fill="#1d5873" aria-hidden="true">
+                  <path
+                    d="M5 13.3333C4.54167 13.3333 4.14931 13.1701 3.82292 12.8438C3.49653 12.5174 3.33333 12.125 3.33333 11.6667V1.66667C3.33333 1.20833 3.49653 0.815972 3.82292 0.489583C4.14931 0.163194 4.54167 0 5 0H12.5C12.9583 0 13.3507 0.163194 13.6771 0.489583C14.0035 0.815972 14.1667 1.20833 14.1667 1.66667V11.6667C14.1667 12.125 14.0035 12.5174 13.6771 12.8438C13.3507 13.1701 12.9583 13.3333 12.5 13.3333H5ZM5 11.6667H12.5V1.66667H5V11.6667ZM1.66667 16.6667C1.20833 16.6667 0.815972 16.5035 0.489583 16.1771C0.163194 15.8507 0 15.4583 0 15V3.33333H1.66667V15H10.8333V16.6667H1.66667Z"
+                  />
+                </svg>
+              </button>
+            </span>
+            <span class="visually-hidden" aria-live="polite">{{ copied() ? 'Expediente copiado' : '' }}</span>
+          </div>
+        </div>
+
+        <div class="info-col">
+          <dl class="info-grid">
+            @for (field of personalFields; track field.label) {
+              <div class="info-item">
+                <dt>{{ field.label }}</dt>
+                <dd>{{ field.value }}</dd>
+              </div>
+            }
+          </dl>
+          <hr class="divider" />
+          <dl class="info-grid">
+            @for (field of addressFields; track field.label) {
+              <div class="info-item">
+                <dt>{{ field.label }}</dt>
+                <dd>{{ field.value }}</dd>
+              </div>
+            }
+          </dl>
+        </div>
+      </div>
+
+      <div class="flags-row">
+        <p class="sexo"><strong>Sexo:</strong> <span>{{ sexo }}</span></p>
+        <div class="flag-box">
+          <strong>Enfermedades Crónicas:</strong>
+          <span class="badge gray">{{ chronicDiseases }}</span>
+        </div>
+        <div class="flag-box">
+          <strong>Paciente con discapacidad:</strong>
+          <span class="badge gray">{{ disability }}</span>
+        </div>
+      </div>
+
+      <div class="history">
+        <button
+          type="button"
+          class="history-toggle"
+          [attr.aria-expanded]="historyOpen()"
+          aria-controls="historial"
+          (click)="toggleHistory()"
+        >
+          <svg width="24" height="24" viewBox="0 0 22 15" fill="#5464bd" aria-hidden="true">
+            <path
+              d="M14.1875 10.6875C15.0625 9.8125 15.5 8.75 15.5 7.5C15.5 6.25 15.0625 5.1875 14.1875 4.3125C13.3125 3.4375 12.25 3 11 3C9.75 3 8.6875 3.4375 7.8125 4.3125C6.9375 5.1875 6.5 6.25 6.5 7.5C6.5 8.75 6.9375 9.8125 7.8125 10.6875C8.6875 11.5625 9.75 12 11 12C12.25 12 13.3125 11.5625 14.1875 10.6875ZM9.0875 9.4125C8.5625 8.8875 8.3 8.25 8.3 7.5C8.3 6.75 8.5625 6.1125 9.0875 5.5875C9.6125 5.0625 10.25 4.8 11 4.8C11.75 4.8 12.3875 5.0625 12.9125 5.5875C13.4375 6.1125 13.7 6.75 13.7 7.5C13.7 8.25 13.4375 8.8875 12.9125 9.4125C12.3875 9.9375 11.75 10.2 11 10.2C10.25 10.2 9.6125 9.9375 9.0875 9.4125ZM4.35 12.9625C2.35 11.6042 0.9 9.78333 0 7.5C0.9 5.21667 2.35 3.39583 4.35 2.0375C6.35 0.679167 8.56667 0 11 0C13.4333 0 15.65 0.679167 17.65 2.0375C19.65 3.39583 21.1 5.21667 22 7.5C21.1 9.78333 19.65 11.6042 17.65 12.9625C15.65 14.3208 13.4333 15 11 15C8.56667 15 6.35 14.3208 4.35 12.9625ZM16.1875 11.5125C17.7625 10.5208 18.9667 9.18333 19.8 7.5C18.9667 5.81667 17.7625 4.47917 16.1875 3.4875C14.6125 2.49583 12.8833 2 11 2C9.11667 2 7.3875 2.49583 5.8125 3.4875C4.2375 4.47917 3.03333 5.81667 2.2 7.5C3.03333 9.18333 4.2375 10.5208 5.8125 11.5125C7.3875 12.5042 9.11667 13 11 13C12.8833 13 14.6125 12.5042 16.1875 11.5125Z"
+            />
+          </svg>
+          <span class="history-label">Mostrar Historial de Consultas</span>
+          <svg
+            class="chevron"
+            [class.open]="historyOpen()"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="#7c7c7c"
+            aria-hidden="true"
+          >
+            <path d="M12 15.4L6 9.4L7.4 8L12 12.6L16.6 8L18 9.4L12 15.4Z" />
+          </svg>
+        </button>
+        @if (historyOpen()) {
+          <p id="historial" class="history-empty">No hay consultas anteriores registradas.</p>
+        }
+      </div>
+    </section>
+
+    <hr class="divider wide" />
+
+    <div class="actions">
+      <button type="button" class="btn light">
+        <svg width="16" height="16" viewBox="0 0 3 11" fill="#1c1b1f" aria-hidden="true">
+          <path
+            d="M1.33333 10.6667C0.966667 10.6667 0.652778 10.5361 0.391667 10.275C0.130556 10.0139 0 9.7 0 9.33333C0 8.96667 0.130556 8.65278 0.391667 8.39167C0.652778 8.13056 0.966667 8 1.33333 8C1.7 8 2.01389 8.13056 2.275 8.39167C2.53611 8.65278 2.66667 8.96667 2.66667 9.33333C2.66667 9.7 2.53611 10.0139 2.275 10.275C2.01389 10.5361 1.7 10.6667 1.33333 10.6667ZM1.33333 6.66667C0.966667 6.66667 0.652778 6.53611 0.391667 6.275C0.130556 6.01389 0 5.7 0 5.33333C0 4.96667 0.130556 4.65278 0.391667 4.39167C0.652778 4.13056 0.966667 4 1.33333 4C1.7 4 2.01389 4.13056 2.275 4.39167C2.53611 4.65278 2.66667 4.96667 2.66667 5.33333C2.66667 5.7 2.53611 6.01389 2.275 6.275C2.01389 6.53611 1.7 6.66667 1.33333 6.66667ZM1.33333 2.66667C0.966667 2.66667 0.652778 2.53611 0.391667 2.275C0.130556 2.01389 0 1.7 0 1.33333C0 0.966667 0.130556 0.652778 0.391667 0.391667C0.652778 0.130556 0.966667 0 1.33333 0C1.7 0 2.01389 0.130556 2.275 0.391667C2.53611 0.652778 2.66667 0.966667 2.66667 1.33333C2.66667 1.7 2.53611 2.01389 2.275 2.275C2.01389 2.53611 1.7 2.66667 1.33333 2.66667Z"
+          />
+        </svg>
+        Signos vitales
+      </button>
+      <button type="button" class="btn pink">
+        <svg width="16" height="16" viewBox="0 0 12 12" fill="#fff" aria-hidden="true">
+          <path d="M5.33333 12V6.66667H0V5.33333H5.33333V0H6.66667V5.33333H12V6.66667H6.66667V12H5.33333Z" />
+        </svg>
+        Pruebas de Laboratorio
+      </button>
+      <button type="button" class="btn blue">
+        <svg width="16" height="16" viewBox="0 0 12 12" fill="#fff" aria-hidden="true">
+          <path d="M5.33333 12V6.66667H0V5.33333H5.33333V0H6.66667V5.33333H12V6.66667H6.66667V12H5.33333Z" />
+        </svg>
+        Crear Historia Clínica
+      </button>
+      <button type="button" class="btn pale">
+        <svg width="16" height="16" viewBox="0 0 14 14" fill="#6b79c5" aria-hidden="true">
+          <path
+            d="M4.66667 7H5.33333V5.66667H6C6.18889 5.66667 6.34722 5.60278 6.475 5.475C6.60278 5.34722 6.66667 5.18889 6.66667 5V4.33333C6.66667 4.14444 6.60278 3.98611 6.475 3.85833C6.34722 3.73056 6.18889 3.66667 6 3.66667H4.66667V7ZM5.33333 5V4.33333H6V5H5.33333ZM7.33333 7H8.66667C8.85555 7 9.01389 6.93611 9.14167 6.80833C9.26944 6.68056 9.33333 6.52222 9.33333 6.33333V4.33333C9.33333 4.14444 9.26944 3.98611 9.14167 3.85833C9.01389 3.73056 8.85555 3.66667 8.66667 3.66667H7.33333V7ZM8 6.33333V4.33333H8.66667V6.33333H8ZM10 7H10.6667V5.66667H11.3333V5H10.6667V4.33333H11.3333V3.66667H10V7ZM4 10.6667C3.63333 10.6667 3.31944 10.5361 3.05833 10.275C2.79722 10.0139 2.66667 9.7 2.66667 9.33333V1.33333C2.66667 0.966667 2.79722 0.652778 3.05833 0.391667C3.31944 0.130556 3.63333 0 4 0H12C12.3667 0 12.6806 0.130556 12.9417 0.391667C13.2028 0.652778 13.3333 0.966667 13.3333 1.33333V9.33333C13.3333 9.7 13.2028 10.0139 12.9417 10.275C12.6806 10.5361 12.3667 10.6667 12 10.6667H4ZM4 9.33333H12V1.33333H4V9.33333ZM1.33333 13.3333C0.966667 13.3333 0.652778 13.2028 0.391667 12.9417C0.130556 12.6806 0 12.3667 0 12V2.66667H1.33333V12H10.6667V13.3333H1.33333Z"
+          />
+        </svg>
+        Imprimir Historia Clínica
+      </button>
+    </div>
+
+    <label class="legal">
+      <input type="checkbox" [checked]="medicoLegal()" (change)="toggleMedicoLegal()" />
+      <span>Médico Legal</span>
+    </label>
+
+    <hr class="divider wide" />
+
+    <section class="doctor-card" aria-label="Médico responsable">
+      @for (item of summary; track item.label) {
+        <div class="doctor-item">
+          <span class="doctor-label">{{ item.label }}</span>
+          <strong class="doctor-value">{{ item.value }}</strong>
+        </div>
+      }
+    </section>
+  </main>
+</div>
