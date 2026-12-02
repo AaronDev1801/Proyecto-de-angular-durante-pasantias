@@ -1,0 +1,1 @@
+Implement this Figma design using Angular and TypeScript. Use standalone components, Angular Signals where appropriate, and SCSS for styling. Do not use React, JSX, or React dependencies. Follow the existing project architecture.

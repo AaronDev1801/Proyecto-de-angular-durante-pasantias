@@ -225,5 +225,132 @@
         </div>
       }
     </section>
+
+    <section class="exam-card" aria-label="Examen físico">
+      <div class="exam-tabs" role="tablist">
+        @for (tab of tabs; track tab.label) {
+          <button
+            type="button"
+            role="tab"
+            class="exam-tab"
+            [class.active]="activeTab() === tab.label"
+            [attr.aria-selected]="activeTab() === tab.label"
+            (click)="activeTab.set(tab.label)"
+          >
+            <svg [attr.width]="tab.width" [attr.height]="tab.height" [attr.viewBox]="tab.viewBox" aria-hidden="true">
+              <path [attr.d]="tab.path" />
+            </svg>
+            <span>{{ tab.label }}</span>
+          </button>
+        }
+      </div>
+
+      <label class="exam-check">
+        <input type="checkbox" [checked]="examsEnabled()" (change)="toggleExams()" />
+        <span>Exámenes</span>
+      </label>
+
+      @if (examsEnabled()) {
+        @for (section of sections; track section.id) {
+          <div class="exam-section">
+            <h4 class="exam-header">
+              <svg [attr.width]="section.width" [attr.height]="section.height" [attr.viewBox]="section.viewBox" aria-hidden="true">
+                <path [attr.d]="section.path" />
+              </svg>
+              {{ section.title }}
+            </h4>
+            <div class="exam-body">
+              <div class="exam-fields">
+                <label class="field">
+                  <span class="field-label">Descripción</span>
+                  <select required [value]="draft(section.id, 'descripcion')" (change)="setDraft(section.id, 'descripcion', $event)">
+                    <option value="" disabled hidden></option>
+                    @for (option of section.descriptions; track option) {
+                      <option [value]="option">{{ option }}</option>
+                    }
+                  </select>
+                  <svg class="field-arrow" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 15L7 10H17L12 15Z" />
+                  </svg>
+                </label>
+                <label class="field">
+                  <span class="field-label">Confirma</span>
+                  <select required [value]="draft(section.id, 'confirma')" (change)="setDraft(section.id, 'confirma', $event)">
+                    <option value="" disabled hidden></option>
+                    @for (option of section.confirmations; track option) {
+                      <option [value]="option">{{ option }}</option>
+                    }
+                  </select>
+                  <svg class="field-arrow" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 15L7 10H17L12 15Z" />
+                  </svg>
+                </label>
+                <label class="field">
+                  <span class="field-label">Detalle</span>
+                  <input type="text" placeholder=" " [value]="draft(section.id, 'detalle')" (input)="setDraft(section.id, 'detalle', $event)" />
+                </label>
+              </div>
+
+              <button type="button" class="add-btn" aria-label="Añadir otro esquema" (click)="addRow(section.id)">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M11 13H5V11H11V5H13V11H19V13H13V19H11V13Z" />
+                </svg>
+              </button>
+
+              <div class="exam-table">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Descripción</th>
+                      <th scope="col">Confirma</th>
+                      <th scope="col">Detalle</th>
+                      <th scope="col" class="center">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (row of sectionRows(section.id); track $index) {
+                      <tr>
+                        <td>{{ row.descripcion }}</td>
+                        <td>{{ row.confirma }}</td>
+                        <td>{{ row.detalle }}</td>
+                        <td class="center">
+                          <button type="button" class="kebab" aria-label="Eliminar registro" (click)="removeRow(section.id, $index)">
+                            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                              <circle cx="12" cy="5" r="2" />
+                              <circle cx="12" cy="12" r="2" />
+                              <circle cx="12" cy="19" r="2" />
+                            </svg>
+                          </button>
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+                <div class="table-footer">
+                  <span>Registros por página</span>
+                  <span class="page-size">
+                    5
+                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 15L7 10H17L12 15Z" />
+                    </svg>
+                  </span>
+                  <span>1 - 10 de {{ sectionRows(section.id).length }}</span>
+                  <button type="button" class="page-btn" disabled aria-label="Página anterior">
+                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M15.41 7.41L14 6L8 12L14 18L15.41 16.59L10.83 12L15.41 7.41Z" />
+                    </svg>
+                  </button>
+                  <button type="button" class="page-btn" disabled aria-label="Página siguiente">
+                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8.59 16.59L10 18L16 12L10 6L8.59 7.41L13.17 12L8.59 16.59Z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      }
+    </section>
   </main>
 </div>

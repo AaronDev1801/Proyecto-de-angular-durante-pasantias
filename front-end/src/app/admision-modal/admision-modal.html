@@ -1,0 +1,123 @@
+<header class="header">
+  <h2 class="header-title" id="admision-modal-title">Paciente: {{ data.paciente }}</h2>
+  <p class="header-subtitle">Expediente Único: {{ data.expedienteUnico }}</p>
+</header>
+
+<form class="body" [formGroup]="form" (ngSubmit)="save()" aria-labelledby="admision-modal-title">
+  <mat-checkbox formControlName="medicoLegal" class="legal">Médico Legal</mat-checkbox>
+
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Procedencia</mat-label>
+    <mat-select formControlName="procedencia">
+      <mat-option value="REFERIDO">REFERIDO</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <div class="row">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Silais</mat-label>
+      <mat-select formControlName="silais" required>
+        @for (o of silais; track o) {
+          <mat-option [value]="o">{{ o }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Unidad</mat-label>
+      <mat-select formControlName="unidad">
+        @for (o of unidades; track o) {
+          <mat-option [value]="o">{{ o }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Especialidad origen</mat-label>
+      <mat-select formControlName="especialidadOrigen" required>
+        @for (o of especialidadesOrigen; track o) {
+          <mat-option [value]="o">{{ o }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="row">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Fecha ingreso</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="fechaIngreso" required />
+      <mat-datepicker-toggle matIconSuffix [for]="picker" />
+      <mat-datepicker #picker />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Hora Ingreso</mat-label>
+      <input matInput type="time" step="1" formControlName="horaIngreso" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Especialidad</mat-label>
+      <mat-select formControlName="especialidad">
+        @for (o of especialidades; track o) {
+          <mat-option [value]="o">{{ o }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Nombre del Personal de Salud</mat-label>
+    <mat-select formControlName="personalSalud">
+      @for (o of personal; track o) {
+        <mat-option [value]="o">{{ o }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Motivo</mat-label>
+    <textarea matInput rows="3" formControlName="motivo"></textarea>
+  </mat-form-field>
+
+  <div class="section-title"><span>Financiamiento</span></div>
+
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Categoría de Financiamiento</mat-label>
+    <mat-select formControlName="categoriaFinanciamiento">
+      @for (o of categorias; track o) {
+        <mat-option [value]="o">{{ o }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <div class="row row-2">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Medio de transporte</mat-label>
+      <mat-select formControlName="medioTransporte">
+        @for (o of medios; track o) {
+          <mat-option [value]="o">{{ o }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Lugar de Atención</mat-label>
+      <mat-select formControlName="lugarAtencion">
+        @for (o of lugares; track o) {
+          <mat-option [value]="o">{{ o }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="btn btn-save">
+      <mat-icon aria-hidden="true" fontSet="material-symbols-outlined">save</mat-icon>
+      Guardar
+    </button>
+    <button type="button" class="btn btn-close" (click)="close()">
+      <mat-icon aria-hidden="true" fontSet="material-symbols-outlined">delete</mat-icon>
+      Cerrar
+    </button>
+  </div>
+</form>
