@@ -1,0 +1,160 @@
+<header class="topbar">
+  <img
+    ngSrc="https://api.builder.io/api/v1/image/assets/TEMP/cfaeef00c74844646cc29c8646f6e113b26f6b42?width=100"
+    width="50"
+    height="30"
+    alt="Vital"
+    class="logo"
+  />
+  <h1 class="title">Modulo de Medicina Natural |</h1>
+  <span class="hospital-chip">HOSPITAL ANTONIO LENIN FONSECA</span>
+  <div class="user">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span class="user-text">ROL: ADMINISTRADOR | DEVUSER</span>
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path
+        d="M16.6668 17.5V15.8333C16.6668 14.9493 16.3156 14.1014 15.6905 13.4763C15.0654 12.8512 14.2176 12.5 13.3335 12.5H6.66683C5.78277 12.5 4.93493 12.8512 4.30981 13.4763C3.68469 14.1014 3.3335 14.9493 3.3335 15.8333V17.5M13.3335 5.83333C13.3335 7.67428 11.8411 9.16667 10.0002 9.16667C8.15921 9.16667 6.66683 7.67428 6.66683 5.83333C6.66683 3.99238 8.15921 2.5 10.0002 2.5C11.8411 2.5 13.3335 3.99238 13.3335 5.83333Z"
+        stroke="white"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Principal">
+    <button
+      type="button"
+      class="nav-item"
+      [class.active]="activeNav() === homeItem.label"
+      [attr.aria-current]="activeNav() === homeItem.label ? 'page' : null"
+      (click)="select(homeItem.label)"
+    >
+      <svg width="14" height="16" [attr.viewBox]="homeItem.viewBox" aria-hidden="true">
+        <path [attr.d]="homeItem.path" />
+      </svg>
+      <span>{{ homeItem.label }}</span>
+    </button>
+    @for (item of navItems; track item.label) {
+      <button
+        type="button"
+        class="nav-item"
+        [class.active]="activeNav() === item.label"
+        [attr.aria-current]="activeNav() === item.label ? 'page' : null"
+        (click)="select(item.label)"
+      >
+        <svg width="15" height="15" [attr.viewBox]="item.viewBox" aria-hidden="true">
+          <path [attr.d]="item.path" />
+        </svg>
+        <span>{{ item.label }}</span>
+      </button>
+    }
+  </nav>
+
+  <main class="report">
+    <section class="filters" aria-label="Filtros">
+      <div class="filters-row">
+        @for (box of checkboxes; track box.id) {
+          <label class="check" [class.disabled]="box.disabled">
+            <input
+              type="checkbox"
+              [disabled]="box.disabled"
+              [checked]="checked().has(box.id)"
+              (change)="toggle(box.id)"
+            />
+            <span>{{ box.label }}</span>
+          </label>
+        }
+
+        <div class="field select nacionalidad">
+          <label [for]="nacionalidad.id">{{ nacionalidad.label }}</label>
+          <select [id]="nacionalidad.id"></select>
+          <svg class="arrow" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15L7 10H17L12 15Z" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="filters-row">
+        <div class="field select grow">
+          <label [for]="estado.id">{{ estado.label }}</label>
+          <select [id]="estado.id"></select>
+          <svg class="arrow" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15L7 10H17L12 15Z" />
+          </svg>
+        </div>
+        <div class="field select grow">
+          <label [for]="especialidad.id">{{ especialidad.label }}</label>
+          <select [id]="especialidad.id"></select>
+          <svg class="arrow" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15L7 10H17L12 15Z" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="filters-row">
+        <div class="field search">
+          <label for="personal">Personal de salud</label>
+          <svg class="lead" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M19.6 21L13.3 14.7C12.8 15.1 12.225 15.4167 11.575 15.65C10.925 15.8833 10.2333 16 9.5 16C7.68333 16 6.14583 15.3708 4.8875 14.1125C3.62917 12.8542 3 11.3167 3 9.5C3 7.68333 3.62917 6.14583 4.8875 4.8875C6.14583 3.62917 7.68333 3 9.5 3C11.3167 3 12.8542 3.62917 14.1125 4.8875C15.3708 6.14583 16 7.68333 16 9.5C16 10.2333 15.8833 10.925 15.65 11.575C15.4167 12.225 15.1 12.8 14.7 13.3L21 19.6L19.6 21ZM9.5 14C10.75 14 11.8125 13.5625 12.6875 12.6875C13.5625 11.8125 14 10.75 14 9.5C14 8.25 13.5625 7.1875 12.6875 6.3125C11.8125 5.4375 10.75 5 9.5 5C8.25 5 7.1875 5.4375 6.3125 6.3125C5.4375 7.1875 5 8.25 5 9.5C5 10.75 5.4375 11.8125 6.3125 12.6875C7.1875 13.5625 8.25 14 9.5 14Z"
+            />
+          </svg>
+          <input
+            id="personal"
+            type="text"
+            [value]="personal()"
+            (input)="personal.set($any($event.target).value)"
+          />
+        </div>
+      </div>
+    </section>
+
+    <div class="table-card">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Reporte nominal">
+        <table>
+          <thead>
+            <tr>
+              @for (col of columns; track col) {
+                <th scope="col">{{ col }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of rows(); track row) {
+              <tr>
+                @for (col of columns; track col) {
+                  <td>-</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footer">
+        <span class="muted">Registros por página</span>
+        <select class="page-size" aria-label="Registros por página" (change)="setPageSize($event)">
+          @for (size of pageSizes; track size) {
+            <option [value]="size" [selected]="size === pageSize()">{{ size }}</option>
+          }
+        </select>
+        <span class="muted">{{ rangeLabel() }}</span>
+        <button type="button" class="page-btn" aria-label="Página anterior" [disabled]="!hasPrev()" (click)="prev()">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+          </svg>
+        </button>
+        <button type="button" class="page-btn" aria-label="Página siguiente" [disabled]="!hasNext()" (click)="next()">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </main>
+</div>

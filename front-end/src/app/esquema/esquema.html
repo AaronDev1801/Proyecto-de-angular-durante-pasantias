@@ -1,0 +1,78 @@
+<section class="esquema">
+  <h1 class="esquema__title">Esquema</h1>
+
+  <div class="esquema__selector" role="group" aria-label="Selección de servicios">
+    @for (servicio of servicios(); track servicio.id) {
+      <label class="check">
+        <input
+          type="checkbox"
+          [checked]="servicio.enabled"
+          (change)="toggle(servicio.id, $event)"
+        />
+        <span>{{ servicio.shortLabel }}</span>
+      </label>
+    }
+  </div>
+
+  @for (servicio of activos(); track servicio.id) {
+    <section class="servicio" [attr.aria-labelledby]="'titulo-' + servicio.id">
+      <header class="servicio__header">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path
+            d="M15.9998 21.3334V16.0001M15.9998 10.6667H16.0132M29.3332 16.0001C29.3332 23.3639 23.3636 29.3334 15.9998 29.3334C8.63604 29.3334 2.6665 23.3639 2.6665 16.0001C2.6665 8.63628 8.63604 2.66675 15.9998 2.66675C23.3636 2.66675 29.3332 8.63628 29.3332 16.0001Z"
+            stroke="#1E1E1E"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <h2 class="servicio__title" [id]="'titulo-' + servicio.id">{{ servicio.title }}</h2>
+      </header>
+
+      <div class="card">
+        <div class="card__row">
+          <div class="menu">
+            @for (config of configuraciones; track config.id) {
+              <button type="button" class="menu__item">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 15V13H20V15H4ZM4 11V9H20V11H4Z" fill="#49454F" />
+                </svg>
+                <span class="menu__label">{{ config.label }}</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M10 17V7L15 12L10 17Z" fill="#49454F" />
+                </svg>
+              </button>
+            }
+          </div>
+
+          <div class="fields">
+            <div class="field">
+              <label class="field__label" [for]="'frecuencia-' + servicio.id">Frecuencia</label>
+              <select class="field__control" [id]="'frecuencia-' + servicio.id">
+                <option value="" selected></option>
+                @for (opcion of frecuencias; track opcion) {
+                  <option [value]="opcion">{{ opcion }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field__label" [for]="'sesiones-' + servicio.id">Nº. de sesiones</label>
+              <input class="field__control" type="number" min="1" value="12" [id]="'sesiones-' + servicio.id" />
+            </div>
+
+            <div class="field">
+              <label class="field__label" [for]="'fecha-' + servicio.id">Fecha de solicitud</label>
+              <input class="field__control" type="text" value="14/08/26" [id]="'fecha-' + servicio.id" />
+            </div>
+          </div>
+        </div>
+
+        <div class="observacion">
+          <label [for]="'obs-' + servicio.id">Observación</label>
+          <textarea [id]="'obs-' + servicio.id" rows="3"></textarea>
+        </div>
+      </div>
+    </section>
+  }
+</section>

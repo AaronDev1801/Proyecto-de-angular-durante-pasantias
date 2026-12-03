@@ -254,9 +254,6 @@
         @for (section of sections; track section.id) {
           <div class="exam-section">
             <h4 class="exam-header">
-              <svg [attr.width]="section.width" [attr.height]="section.height" [attr.viewBox]="section.viewBox" aria-hidden="true">
-                <path [attr.d]="section.path" />
-              </svg>
               {{ section.title }}
             </h4>
             <div class="exam-body">
@@ -265,7 +262,7 @@
                   <span class="field-label">Descripción</span>
                   <select required [value]="draft(section.id, 'descripcion')" (change)="setDraft(section.id, 'descripcion', $event)">
                     <option value="" disabled hidden></option>
-                    @for (option of section.descriptions; track option) {
+                    @for (option of descriptionsFor(section); track option) {
                       <option [value]="option">{{ option }}</option>
                     }
                   </select>
@@ -277,7 +274,7 @@
                   <span class="field-label">Confirma</span>
                   <select required [value]="draft(section.id, 'confirma')" (change)="setDraft(section.id, 'confirma', $event)">
                     <option value="" disabled hidden></option>
-                    @for (option of section.confirmations; track option) {
+                    @for (option of confirmationsFor(section); track option) {
                       <option [value]="option">{{ option }}</option>
                     }
                   </select>

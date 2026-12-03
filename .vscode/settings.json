@@ -1,0 +1,4 @@
+{
+    "animeCompanion.chat.model": "claude-3.7-sonnet",
+    "animeCompanion.chat.provider": "copilot"
+}

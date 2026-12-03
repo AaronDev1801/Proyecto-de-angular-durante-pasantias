@@ -21,12 +21,7 @@ interface ExamRow {
 interface ExamSection {
   id: string;
   title: string;
-  viewBox: string;
-  width: number;
-  height: number;
-  path: string;
-  descriptions: string[];
-  confirmations: string[];
+  confirmations: Record<string, string[]>;
 }
 
 interface ExamTab {
@@ -37,7 +32,9 @@ interface ExamTab {
   path: string;
 }
 
-const CONFIRMATIONS = ['NORMAL', 'ANORMAL', 'NO EVALUADO'];
+const NORMAL_ANORMAL = ['NORMAL', 'ANORMAL'];
+const CANTIDAD_OPTIONS = ['BASTANTE', 'REGULAR', 'POCO'];
+const FRECUENCIA_OPTIONS = ['1 VEZ AL DÍA', '2 VECES AL DÍA', '3 VECES AL DÍA', 'MÁS DE 3 VECES AL DÍA'];
 
 @Component({
   selector: 'app-registro-consulta',
@@ -118,32 +115,129 @@ export class RegistroConsulta extends Home {
     {
       id: 'piel',
       title: 'PIEL Y TEGUMENTOS',
-      viewBox: '0 0 18 20',
-      width: 18,
-      height: 20,
-      path: 'M7.59 3.41C7.2 3.02 7 2.55 7 2C7 1.45 7.2 0.98 7.59 0.59C7.98 0.2 8.45 0 9 0C9.55 0 10.02 0.2 10.41 0.59C10.8 0.98 11 1.45 11 2C11 2.55 10.8 3.02 10.41 3.41C10.02 3.8 9.55 4 9 4C8.45 4 7.98 3.8 7.59 3.41ZM6 20V7H0V5H18V7H12V20H10V14H8V20H6Z',
-      descriptions: ['INTEGRIDAD', 'HUMEDAD', 'TEMPERATURA'],
-      confirmations: CONFIRMATIONS,
+      confirmations: {
+        'COLOR, TEXTURA, HIDRATACIÓN': NORMAL_ANORMAL,
+        INTEGRIDAD: NORMAL_ANORMAL,
+        UÑAS: NORMAL_ANORMAL,
+      },
     },
     {
       id: 'cabello',
       title: 'CABELLO',
-      viewBox: '0 0 20 21',
-      width: 20,
-      height: 21,
-      path: 'M14 21C13.72 21 13.48 20.9 13.29 20.71C13.1 20.52 13 20.28 13 20C13 19.72 13.1 19.48 13.29 19.29C13.48 19.1 13.72 19 14 19H17V18H14C13.72 18 13.48 17.9 13.29 17.71C13.1 17.52 13 17.28 13 17C13 16.72 13.1 16.48 13.29 16.29C13.48 16.1 13.72 16 14 16H17V15H14C13.72 15 13.48 14.9 13.29 14.71C13.1 14.52 13 14.28 13 14C13 13.72 13.1 13.48 13.29 13.29C13.48 13.1 13.72 13 14 13H17V12H14C13.72 12 13.48 11.9 13.29 11.71C13.1 11.52 13 11.28 13 11C13 10.72 13.1 10.48 13.29 10.29C13.48 10.1 13.72 10 14 10H17V9H14C13.72 9 13.48 8.9 13.29 8.71C13.1 8.52 13 8.28 13 8C13 7.72 13.1 7.48 13.29 7.29C13.48 7.1 13.72 7 14 7H17V6H14C13.72 6 13.48 5.9 13.29 5.71C13.1 5.52 13 5.28 13 5C13 4.72 13.1 4.48 13.29 4.29C13.48 4.1 13.72 4 14 4H18C18.55 4 19.02 4.2 19.41 4.59C19.8 4.98 20 5.45 20 6V19C20 19.55 19.8 20.02 19.41 20.41C19.02 20.8 18.55 21 18 21H14ZM8.83 11.38C9.61 10.29 10 9 10 7.5C10 6 9.61 4.71 8.83 3.63C8.04 2.54 7.1 2 6 2C4.9 2 3.96 2.54 3.18 3.63C2.39 4.71 2 6 2 7.5C2 9 2.39 10.29 3.18 11.38C3.96 12.46 4.9 13 6 13C7.1 13 8.04 12.46 8.83 11.38ZM6 21C5.2 21 4.54 20.7 4.03 20.11C3.51 19.52 3.31 18.83 3.43 18.03L3.83 14.5C2.69 13.95 1.77 13.05 1.06 11.79C0.35 10.53 0 9.1 0 7.5C0 5.42 0.58 3.65 1.75 2.19C2.92 0.73 4.33 0 6 0C7.67 0 9.08 0.73 10.25 2.19C11.42 3.65 12 5.42 12 7.5C12 9.1 11.65 10.53 10.94 11.79C10.23 13.05 9.31 13.95 8.18 14.5L8.58 18.03C8.69 18.83 8.49 19.52 7.98 20.11C7.46 20.7 6.8 21 6 21Z',
-      descriptions: ['ASPECTO', 'IMPLANTACIÓN', 'DISTRIBUCIÓN'],
-      confirmations: CONFIRMATIONS,
+      confirmations: {
+        COLOR: NORMAL_ANORMAL,
+        ASPECTO: NORMAL_ANORMAL,
+      },
     },
     {
       id: 'lengua',
       title: 'LENGUA',
-      viewBox: '0 0 22 14',
-      width: 22,
-      height: 14,
-      path: 'M10.35 12H11.65C13.45 12 14.92 11.61 16.06 10.83C17.2 10.04 18.23 9 19.13 7.7C18.13 8 16.91 8.29 15.48 8.58C14.04 8.86 12.55 9 11 9C9.45 9 7.96 8.85 6.54 8.56C5.11 8.27 3.9 7.98 2.9 7.7C3.8 9 4.82 10.04 5.95 10.83C7.08 11.61 8.55 12 10.35 12ZM10.35 14C7.9 14 5.72 13.26 3.8 11.78C1.88 10.29 0.62 8.37 0 6L5.05 0.95C5.33 0.67 5.65 0.44 6.01 0.26C6.37 0.09 6.75 0 7.15 0C7.45 0 7.75 0.05 8.04 0.16C8.33 0.27 8.6 0.41 8.85 0.58L11 2L13.15 0.58C13.4 0.41 13.67 0.27 13.96 0.16C14.25 0.05 14.55 0 14.85 0C15.25 0 15.63 0.09 15.99 0.26C16.35 0.44 16.67 0.67 16.95 0.95L22 6C21.38 8.37 20.12 10.29 18.2 11.78C16.28 13.26 14.1 14 11.65 14H10.35Z',
-      descriptions: ['COLOR', 'TEXTURA', 'HUMEDAD'],
-      confirmations: ['ROSADO NORMAL Y SALUDABLE', 'PÁLIDA', 'SABURRAL'],
+      confirmations: {
+        COLOR: [
+          'ROSADO NORMAL Y SALUDABLE',
+          'ROJO INTENSO',
+          'ROJO BRILLANTE',
+          'PÁLIDO',
+          'BLANCO',
+          'AMARILLO',
+          'MARRÓN',
+        ],
+        CAPAS: ['FINA Y BLANQUECINA NORMAL', 'GRUESA Y BLANCA', 'AMARILLENTA', 'MARRÓN O NEGRA', 'AUSENTE'],
+        'PARTES AFECTADAS': ['PUNTA', 'PORCIÓN ORAL', 'BASE', 'DORSO', 'CARA INFERIOR', 'BORDES LATERALES'],
+        CAUSAS: [
+          'HIGIENE BUCAL',
+          'CONSUMO DE TABACO',
+          'INGESTA DE CAFÉ, TÉ, ALCOHOL',
+          'HIDRATACIÓN',
+          'USO DE ANTIBIÓTICOS',
+          'INFECCIÓN POR HONGOS',
+          'ENFERMEDADES SISTÉMICAS',
+        ],
+      },
+    },
+    {
+      id: 'heces',
+      title: 'HECES',
+      confirmations: {
+        COLOR: ['MARRÓN', 'VERDE', 'AMARILLO', 'NEGRO', 'ROJO BRILLANTE'],
+        OLOR: ['OLOR CARACTERÍSTICO NORMAL', 'OLOR MUY FUERTE'],
+        CONSISTENCIA: ['BLANDAS', 'COMPLETAMENTE LÍQUIDAS', 'BOLITAS DURAS Y SEPARADAS'],
+        CANTIDAD: CANTIDAD_OPTIONS,
+        FRECUENCIA: FRECUENCIA_OPTIONS,
+      },
+    },
+    {
+      id: 'orina',
+      title: 'ORINA',
+      confirmations: {
+        COLOR: ['TRANSPARENTE O INCOLORA', 'AMARILLO PÁLIDO', 'ROJO', 'NARANJA', 'MARRÓN OSCURO'],
+        OLOR: ['SIN MAL OLOR', 'MAL OLOR LEVE', 'MAL OLOR INTENSO', 'FÉTIDO'],
+        CANTIDAD: CANTIDAD_OPTIONS,
+        FRECUENCIA: FRECUENCIA_OPTIONS,
+      },
+    },
+    {
+      id: 'sudoración',
+      title: 'SUDORACIÓN',
+      confirmations: {
+        'PARTE DEL CUERPO': [
+          'MUSLO',
+          'PIERNA',
+          'PIES',
+          'BRAZO',
+          'ANTEBRAZO',
+          'PALMA DE LA MANO',
+          'ESPALDA',
+          'FRENTE',
+          'CUERO CABELLUDO',
+          'CARA',
+          'NARIZ',
+          'LABIOS',
+          'MEJILLAS',
+          'PLANTAS DE LOS PIES',
+          'PECHO',
+          'ABDOMEN',
+          'INGLE',
+          'REGIÓN GENITAL',
+          'CUELLO',
+        ],
+        'HORA DEL DÍA': ['MAÑANA', 'TARDE', 'NOCHE'],
+        OLOR: ['MAL OLOR', 'SIN MAL OLOR'],
+        CANTIDAD: CANTIDAD_OPTIONS,
+      },
+    },
+    {
+      id: 'color_favorito',
+      title: 'COLOR FAVORITO',
+      confirmations: {
+        COLOR: [
+          'BLANCO',
+          'NEGRO',
+          'GRIS',
+          'ROJO',
+          'NARANJA',
+          'AMARILLO',
+          'VERDE',
+          'AZUL',
+          'VIOLETA',
+          'ROSA',
+          'MARRÓN',
+        ],
+      },
+    },
+    {
+      id: 'sabor_favorito',
+      title: 'SABOR FAVORITO',
+      confirmations: {
+        SABOR: ['DULCE', 'SALADO', 'AMARGO', 'ÁCIDO', 'NINGUNO'],
+      },
+    },
+    {
+      id: 'emocion_prevaleciente',
+      title: 'EMOCIÓN PREVALECIENTE',
+      confirmations: {
+        EMOCIÓN: ['ALEGRÍA', 'TRISTEZA', 'MIEDO', 'IRA', 'PREOCUPACIÓN'],
+      },
     },
   ];
 
@@ -168,6 +262,15 @@ export class RegistroConsulta extends Home {
     return this.rows()[id] ?? [];
   }
 
+  protected descriptionsFor(section: ExamSection): string[] {
+    return Object.keys(section.confirmations);
+  }
+
+  protected confirmationsFor(section: ExamSection): string[] {
+    const selected = this.draft(section.id, 'descripcion');
+    return selected ? (section.confirmations[selected] ?? []) : [];
+  }
+
   protected draft(id: string, field: keyof ExamRow): string {
     return this.drafts()[id]?.[field] ?? '';
   }
@@ -178,7 +281,11 @@ export class RegistroConsulta extends Home {
       const current = all[id] ?? { descripcion: '', confirma: '', detalle: '' };
       return {
         ...all,
-        [id]: { ...current, [field]: value },
+        [id]: {
+          ...current,
+          [field]: value,
+          ...(field === 'descripcion' ? { confirma: '' } : {}),
+        },
       };
     });
   }
