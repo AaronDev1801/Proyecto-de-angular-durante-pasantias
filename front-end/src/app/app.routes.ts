@@ -15,6 +15,10 @@ export const routes: Routes = [
     loadComponent: () => import('./admision/admision').then((m) => m.Admision),
   },
   {
+    path: 'admision-modal',
+    loadComponent: () => import('./admision-modal/admision-modal').then((m) => m.AdmisionModal),
+  },
+  {
     path: 'consulta',
     loadComponent: () => import('./consulta/consulta').then((m) => m.Consulta),
   },

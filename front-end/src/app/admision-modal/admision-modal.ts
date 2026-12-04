@@ -48,8 +48,12 @@ export interface AdmisionModalResult {
 export class AdmisionModal {
   private readonly dialogRef = inject<MatDialogRef<AdmisionModal, AdmisionModalResult>>(
     MatDialogRef,
+    { optional: true },
   );
-  protected readonly data = inject<AdmisionModalData>(MAT_DIALOG_DATA);
+  protected readonly data = inject<AdmisionModalData>(MAT_DIALOG_DATA, { optional: true }) ?? {
+    paciente: 'Paciente de prueba',
+    expedienteUnico: '000000',
+  };
 
   protected readonly silais = ['SILAIS MANAGUA'];
   protected readonly unidades = ['POLICLINICO IRANI'];
@@ -91,10 +95,10 @@ export class AdmisionModal {
       this.form.markAllAsTouched();
       return;
     }
-    this.dialogRef.close(this.form.getRawValue());
+    this.dialogRef?.close(this.form.getRawValue());
   }
 
   protected close(): void {
-    this.dialogRef.close();
+    this.dialogRef?.close();
   }
 }
