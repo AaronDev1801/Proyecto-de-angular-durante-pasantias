@@ -2,6 +2,71 @@
 
     <div #viewerContainer class="viewer-container">
 
+        @if (!loading() && !error()) {
+        <div class="viewer-controls" role="toolbar" aria-label="Vistas anatómicas predefinidas">
+            @for (view of viewOptions; track view.id) {
+            <button
+                type="button"
+                class="view-btn"
+                [class.active]="activeView() === view.id"
+                [attr.aria-pressed]="activeView() === view.id"
+                [attr.aria-label]="view.ariaLabel"
+                (click)="setView(view.id)"
+            >
+                {{ view.label }}
+            </button>
+            }
+
+            <button
+                type="button"
+                class="view-btn reset"
+                aria-label="Restablecer vista inicial"
+                (click)="resetView()"
+            >
+                Restablecer
+            </button>
+
+            <button
+                type="button"
+                class="view-btn"
+                [class.active]="showAcupoints()"
+                [attr.aria-pressed]="showAcupoints()"
+                aria-label="Mostrar u ocultar capa de puntos de acupuntura"
+                (click)="toggleAcupoints()"
+            >
+                Puntos
+            </button>
+
+            <button
+                type="button"
+                class="view-btn"
+                [class.active]="showMeridians()"
+                [attr.aria-pressed]="showMeridians()"
+                aria-label="Mostrar u ocultar capa de meridianos"
+                (click)="toggleMeridians()"
+            >
+                Meridianos
+            </button>
+
+            <button
+                type="button"
+                class="view-btn"
+                [class.active]="isPanelOpen()"
+                [attr.aria-expanded]="isPanelOpen()"
+                aria-label="Mostrar u ocultar panel informativo"
+                (click)="togglePanel()"
+            >
+                {{ isPanelOpen() ? 'Ocultar panel' : 'Mostrar panel' }}
+            </button>
+        </div>
+
+        @if (acupunctureError(); as acuError) {
+        <div class="viewer-banner error" role="status">
+            {{ acuError }}
+        </div>
+        }
+        }
+
         @if (loading()) {
         <div class="viewer-overlay">
             <div class="loader"></div>
@@ -16,5 +81,15 @@
         }
 
     </div>
+
+    @if (isPanelOpen()) {
+    <app-anatomy-info-panel
+        class="viewer-side-panel"
+        [selectedHit]="selectedHit()"
+        [pointInfo]="selectedPoint()"
+        (clearSelection)="clearSelection()"
+        (closePanel)="closePanel()"
+    />
+    }
 
 </div>

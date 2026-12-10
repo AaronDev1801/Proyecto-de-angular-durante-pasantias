@@ -7,6 +7,7 @@ import {
   NgZone,
   OnDestroy,
   ViewChild,
+  output,
   signal
 } from '@angular/core';
 
@@ -15,9 +16,28 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
+import { AcupunctureDataset } from '../../models/acupuncture-data.model';
+import { AcupuncturePointInfo } from '../../models/anatomy-point.model';
+import { AnatomySelectionHit, Vector3Coordinates } from '../../models/anatomy-selection.model';
+import { AcupunctureDataService } from '../../services/acupuncture-data.service';
+import { createAcupointsLayer, createMeridiansLayer } from '../../three/acupuncture-layers';
+import { AnatomyInfoPanel } from '../anatomy-info-panel/anatomy-info-panel';
+
+export type AnatomicalView = 'front' | 'back' | 'left' | 'right';
+
+const CLICK_DRAG_THRESHOLD_PX = 5;
+
+const VIEW_DIRECTIONS: Record<AnatomicalView, THREE.Vector3> = {
+  front: new THREE.Vector3(0, 0, 1),
+  back: new THREE.Vector3(0, 0, -1),
+  left: new THREE.Vector3(1, 0, 0),
+  right: new THREE.Vector3(-1, 0, 0)
+};
+
 @Component({
   selector: 'app-anatomy-viewer',
   standalone: true,
+  imports: [AnatomyInfoPanel],
   templateUrl: './anatomy-viewer.html',
   styleUrl: './anatomy-viewer.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -29,6 +49,22 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
 
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
+  readonly acupunctureError = signal<string | null>(null);
+  readonly activeView = signal<AnatomicalView | null>('front');
+  readonly selectedHit = signal<AnatomySelectionHit | null>(null);
+  readonly selectedPoint = signal<AcupuncturePointInfo | null>(null);
+  readonly isPanelOpen = signal(true);
+  readonly showAcupoints = signal(true);
+  readonly showMeridians = signal(true);
+
+  readonly selectionChange = output<AnatomySelectionHit | null>();
+
+  readonly viewOptions: readonly { id: AnatomicalView; label: string; ariaLabel: string }[] = [
+    { id: 'front', label: 'Frontal', ariaLabel: 'Vista anatómica frontal' },
+    { id: 'back', label: 'Posterior', ariaLabel: 'Vista anatómica posterior' },
+    { id: 'left', label: 'Lateral izq.', ariaLabel: 'Vista anatómica lateral izquierda' },
+    { id: 'right', label: 'Lateral der.', ariaLabel: 'Vista anatómica lateral derecha' }
+  ];
 
   private scene!: THREE.Scene;
   private camera!: THREE.PerspectiveCamera;
@@ -37,8 +73,68 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
 
   private animationId: number | null = null;
   private resizeObserver?: ResizeObserver;
+  private isDestroyed = false;
 
-  constructor(private readonly ngZone: NgZone) { }
+  private readonly modelCenter = new THREE.Vector3(0, 0, 0);
+  private defaultCameraDistance = 0;
+  private targetCameraPosition: THREE.Vector3 | null = null;
+  private targetControlsCenter: THREE.Vector3 | null = null;
+
+  private loadedModel: THREE.Object3D | null = null;
+  private selectionMarker: THREE.Mesh | null = null;
+  private readonly modelOffset = new THREE.Vector3();
+  private acupunctureDataset: AcupunctureDataset | null = null;
+  private acupointsGroup: THREE.Group | null = null;
+  private acupointsMesh: THREE.InstancedMesh | null = null;
+  private meridiansGroup: THREE.Group | null = null;
+  private readonly raycaster = new THREE.Raycaster();
+  private readonly pointerNdc = new THREE.Vector2();
+  private pointerDownPos: { x: number; y: number } | null = null;
+
+  private readonly onPointerDown = (event: PointerEvent): void => {
+    if (event.button !== 0) {
+      this.pointerDownPos = null;
+      return;
+    }
+
+    this.pointerDownPos = { x: event.clientX, y: event.clientY };
+  };
+
+  private readonly onPointerUp = (event: PointerEvent): void => {
+    if (event.button !== 0 || !this.pointerDownPos) {
+      return;
+    }
+
+    const dragDistance = Math.hypot(
+      event.clientX - this.pointerDownPos.x,
+      event.clientY - this.pointerDownPos.y
+    );
+    this.pointerDownPos = null;
+
+    if (dragDistance <= CLICK_DRAG_THRESHOLD_PX) {
+      this.pickModelAtPointer(event.clientX, event.clientY);
+    }
+  };
+
+  private readonly onPointerCancel = (): void => {
+    this.pointerDownPos = null;
+  };
+
+  private readonly onControlsStart = (): void => {
+    this.targetCameraPosition = null;
+    this.targetControlsCenter = null;
+
+    if (this.activeView() !== null) {
+      this.ngZone.run(() => {
+        this.activeView.set(null);
+      });
+    }
+  };
+
+  constructor(
+    private readonly ngZone: NgZone,
+    private readonly acupunctureData: AcupunctureDataService
+  ) { }
 
   ngAfterViewInit(): void {
     this.initializeViewer();
@@ -46,6 +142,8 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
 
   private initializeViewer(): void {
     const container = this.viewerContainer.nativeElement;
+    const width = container.clientWidth || 1;
+    const height = container.clientHeight || 1;
 
     try {
       // 1. Crear escena
@@ -55,7 +153,7 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
       // 2. Crear cámara
       this.camera = new THREE.PerspectiveCamera(
         35,
-        container.clientWidth / container.clientHeight,
+        width / height,
         0.01,
         10000
       );
@@ -70,10 +168,7 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
         Math.min(window.devicePixelRatio, 2)
       );
 
-      this.renderer.setSize(
-        container.clientWidth,
-        container.clientHeight
-      );
+      this.renderer.setSize(width, height);
 
       this.renderer.outputColorSpace = THREE.SRGBColorSpace;
       this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -95,6 +190,9 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
 
       this.controls.enablePan = true;
       this.controls.target.set(0, 0, 0);
+      this.controls.addEventListener('start', this.onControlsStart);
+
+      this.registerPointerListeners();
 
       // 5. Iluminación
       this.addLights();
@@ -148,6 +246,8 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
       '/models/anatomy/male/skin.glb',
 
       (gltf) => {
+        if (this.isDestroyed) return;
+
         const model = gltf.scene;
 
         this.scene.add(model);
@@ -164,11 +264,18 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
         );
 
         if (maxDimension <= 0) {
-          throw new Error('El modelo 3D no tiene dimensiones válidas.');
+          this.error.set('El modelo 3D no tiene dimensiones válidas.');
+          this.loading.set(false);
+          return;
         }
 
         // Centrar el modelo respecto al origen
         model.position.sub(center);
+        model.updateMatrixWorld(true);
+        this.modelOffset.copy(model.position);
+        this.loadedModel = model;
+        this.createSelectionMarker(maxDimension);
+        void this.loadAcupunctureLayers();
 
         // Ajustar cámara automáticamente
         const fov = THREE.MathUtils.degToRad(
@@ -180,6 +287,7 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
         ) / Math.tan(fov / 2);
 
         const cameraDistance = distance * 1.5;
+        this.defaultCameraDistance = cameraDistance;
 
         this.camera.position.set(
           0,
@@ -195,22 +303,22 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
         this.camera.far = cameraDistance * 20;
         this.camera.updateProjectionMatrix();
 
+        this.controls.minDistance = Math.max(maxDimension * 0.25, 0.05);
+        this.controls.maxDistance = cameraDistance * 6;
+
         // Centrar controles
-        this.controls.target.set(0, 0, 0);
+        this.controls.target.copy(this.modelCenter);
         this.controls.update();
 
-        console.log('Modelo cargado correctamente:', {
-          center,
-          size,
-          maxDimension
-        });
-
+        this.activeView.set('front');
         this.loading.set(false);
       },
 
       undefined,
 
       (error) => {
+        if (this.isDestroyed) return;
+
         console.error('Error loading GLB:', error);
 
         this.error.set(
@@ -240,11 +348,228 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
     this.resizeObserver.observe(container);
   }
 
+  setView(view: AnatomicalView): void {
+    if (this.loading() || this.error() || this.defaultCameraDistance <= 0) {
+      return;
+    }
+
+    const direction = VIEW_DIRECTIONS[view];
+    this.targetCameraPosition = direction
+      .clone()
+      .multiplyScalar(this.defaultCameraDistance)
+      .add(this.modelCenter);
+    this.targetControlsCenter = this.modelCenter.clone();
+    this.activeView.set(view);
+  }
+
+  resetView(): void {
+    this.setView('front');
+  }
+
+  clearSelection(): void {
+    if (this.selectionMarker) {
+      this.selectionMarker.visible = false;
+    }
+    this.selectedHit.set(null);
+    this.selectedPoint.set(null);
+    this.selectionChange.emit(null);
+  }
+
+  togglePanel(): void {
+    this.isPanelOpen.update((open) => !open);
+  }
+
+  closePanel(): void {
+    this.isPanelOpen.set(false);
+  }
+
+  toggleAcupoints(): void {
+    const next = !this.showAcupoints();
+    this.showAcupoints.set(next);
+    if (this.acupointsGroup) {
+      this.acupointsGroup.visible = next;
+    }
+  }
+
+  toggleMeridians(): void {
+    const next = !this.showMeridians();
+    this.showMeridians.set(next);
+    if (this.meridiansGroup) {
+      this.meridiansGroup.visible = next;
+    }
+  }
+
+  private async loadAcupunctureLayers(): Promise<void> {
+    try {
+      const dataset = await this.acupunctureData.loadDataset();
+      if (this.isDestroyed) return;
+
+      this.acupunctureDataset = dataset;
+
+      const { group: acupointsGroup, instancedMesh } = createAcupointsLayer(
+        dataset.points,
+        dataset.meridiansByCode,
+        this.modelOffset
+      );
+      acupointsGroup.visible = this.showAcupoints();
+      this.scene.add(acupointsGroup);
+      this.acupointsGroup = acupointsGroup;
+      this.acupointsMesh = instancedMesh;
+
+      const meridiansGroup = createMeridiansLayer(dataset.meridians, this.modelOffset);
+      meridiansGroup.visible = this.showMeridians();
+      this.scene.add(meridiansGroup);
+      this.meridiansGroup = meridiansGroup;
+    } catch (error) {
+      if (this.isDestroyed) return;
+      console.error('Error loading acupuncture data:', error);
+      this.ngZone.run(() => {
+        this.acupunctureError.set(
+          'No se pudieron cargar los datos de acupuntura y meridianos.'
+        );
+      });
+    }
+  }
+
+  private registerPointerListeners(): void {
+    const domElement = this.renderer.domElement;
+    this.ngZone.runOutsideAngular(() => {
+      domElement.addEventListener('pointerdown', this.onPointerDown);
+      domElement.addEventListener('pointerup', this.onPointerUp);
+      domElement.addEventListener('pointercancel', this.onPointerCancel);
+    });
+  }
+
+  private createSelectionMarker(maxDimension: number): void {
+    const radius = Math.max(maxDimension * 0.008, 0.002);
+    const geometry = new THREE.SphereGeometry(radius, 16, 16);
+    const material = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+    const marker = new THREE.Mesh(geometry, material);
+    marker.name = 'selection-marker';
+    marker.visible = false;
+    this.scene.add(marker);
+    this.selectionMarker = marker;
+  }
+
+  private pickModelAtPointer(clientX: number, clientY: number): void {
+    if (!this.loadedModel || this.loading() || this.error()) {
+      return;
+    }
+
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) {
+      return;
+    }
+
+    this.pointerNdc.set(
+      ((clientX - rect.left) / rect.width) * 2 - 1,
+      -((clientY - rect.top) / rect.height) * 2 + 1
+    );
+
+    this.raycaster.setFromCamera(this.pointerNdc, this.camera);
+
+    if (this.acupointsMesh && this.showAcupoints() && this.acupunctureDataset) {
+      const pointHits = this.raycaster.intersectObject(this.acupointsMesh, false);
+      if (pointHits.length > 0 && pointHits[0].instanceId !== undefined) {
+        const point = this.acupunctureDataset.points[pointHits[0].instanceId];
+        if (point) {
+          const worldPoint = new THREE.Vector3(
+            point.position.x,
+            point.position.y,
+            point.position.z
+          ).add(this.modelOffset);
+
+          if (this.selectionMarker) {
+            this.selectionMarker.position.copy(worldPoint);
+            this.selectionMarker.visible = true;
+          }
+
+          const result: AnatomySelectionHit = {
+            meshName: `acupoint:${point.id}`,
+            localPoint: point.position,
+            worldPoint: this.toVector3Coordinates(worldPoint),
+            distance: pointHits[0].distance,
+            faceIndex: null
+          };
+          const pointInfo = this.acupunctureData.toPointInfo(
+            point,
+            this.acupunctureDataset
+          );
+
+          this.ngZone.run(() => {
+            this.selectedHit.set(result);
+            this.selectedPoint.set(pointInfo);
+            this.isPanelOpen.set(true);
+            this.selectionChange.emit(result);
+          });
+          return;
+        }
+      }
+    }
+
+    const intersections = this.raycaster.intersectObject(this.loadedModel, true);
+
+    if (intersections.length === 0) {
+      this.ngZone.run(() => {
+        this.clearSelection();
+      });
+      return;
+    }
+
+    const hit = intersections[0];
+    const worldPoint = hit.point.clone();
+    const localPoint = this.loadedModel.worldToLocal(hit.point.clone());
+
+    if (this.selectionMarker) {
+      this.selectionMarker.position.copy(worldPoint);
+      this.selectionMarker.visible = true;
+    }
+
+    const result: AnatomySelectionHit = {
+      meshName: hit.object.name || 'sin-nombre',
+      localPoint: this.toVector3Coordinates(localPoint),
+      worldPoint: this.toVector3Coordinates(worldPoint),
+      distance: hit.distance,
+      faceIndex: hit.faceIndex ?? null
+    };
+
+    this.ngZone.run(() => {
+      this.selectedHit.set(result);
+      this.selectedPoint.set(null);
+      this.isPanelOpen.set(true);
+      this.selectionChange.emit(result);
+    });
+  }
+
+  private toVector3Coordinates(vector: THREE.Vector3): Vector3Coordinates {
+    return {
+      x: vector.x,
+      y: vector.y,
+      z: vector.z
+    };
+  }
+
   private startRendering(): void {
     this.ngZone.runOutsideAngular(() => {
 
       const animate = () => {
         this.animationId = requestAnimationFrame(animate);
+
+        if (this.targetCameraPosition && this.targetControlsCenter) {
+          this.camera.position.lerp(this.targetCameraPosition, 0.14);
+          this.controls.target.lerp(this.targetControlsCenter, 0.14);
+
+          const threshold = Math.max(this.defaultCameraDistance * 0.001, 0.001);
+          if (
+            this.camera.position.distanceTo(this.targetCameraPosition) < threshold &&
+            this.controls.target.distanceTo(this.targetControlsCenter) < threshold
+          ) {
+            this.camera.position.copy(this.targetCameraPosition);
+            this.controls.target.copy(this.targetControlsCenter);
+            this.targetCameraPosition = null;
+            this.targetControlsCenter = null;
+          }
+        }
 
         this.controls.update();
         this.renderer.render(
@@ -257,7 +582,18 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
     });
   }
 
+  private disposeMaterial(material: THREE.Material): void {
+    for (const value of Object.values(material)) {
+      if (value instanceof THREE.Texture) {
+        value.dispose();
+      }
+    }
+    material.dispose();
+  }
+
   ngOnDestroy(): void {
+    this.isDestroyed = true;
+
     // Detener animación
     if (this.animationId !== null) {
       cancelAnimationFrame(this.animationId);
@@ -266,13 +602,27 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
     // Desconectar observador
     this.resizeObserver?.disconnect();
 
-    // Liberar controles
+    // Liberar controles y listeners de puntero
+    if (this.renderer?.domElement) {
+      this.renderer.domElement.removeEventListener('pointerdown', this.onPointerDown);
+      this.renderer.domElement.removeEventListener('pointerup', this.onPointerUp);
+      this.renderer.domElement.removeEventListener('pointercancel', this.onPointerCancel);
+    }
+    this.controls?.removeEventListener('start', this.onControlsStart);
     this.controls?.dispose();
+    this.loadedModel = null;
+    this.selectionMarker = null;
+    this.acupointsGroup = null;
+    this.acupointsMesh = null;
+    this.meridiansGroup = null;
+    this.acupunctureDataset = null;
 
     // Liberar recursos de GPU
     if (this.scene) {
+      const disposedMaterials = new Set<THREE.Material>();
+
       this.scene.traverse((object) => {
-        if (object instanceof THREE.Mesh) {
+        if (object instanceof THREE.Mesh || object instanceof THREE.Line) {
           object.geometry.dispose();
 
           const materials = Array.isArray(object.material)
@@ -280,7 +630,10 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
             : [object.material];
 
           materials.forEach((material) => {
-            material.dispose();
+            if (!disposedMaterials.has(material)) {
+              disposedMaterials.add(material);
+              this.disposeMaterial(material);
+            }
           });
         }
       });

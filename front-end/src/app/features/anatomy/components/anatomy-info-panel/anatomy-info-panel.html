@@ -1,0 +1,146 @@
+<aside class="info-panel" aria-label="Panel de información anatómica y de acupuntura">
+  <header class="panel-header">
+    <div>
+      <p class="panel-eyebrow">Atlas anatómico 3D</p>
+      <h2 class="panel-title">Detalle de punto</h2>
+    </div>
+
+    <button
+      type="button"
+      class="icon-btn"
+      aria-label="Cerrar panel informativo"
+      (click)="onClosePanel()"
+    >
+      ✕
+    </button>
+  </header>
+
+  <div class="panel-body">
+    @if (pointInfo(); as point) {
+      <section class="point-summary" aria-label="Ficha del punto de acupuntura">
+        <div class="point-heading">
+          <span class="point-code">{{ point.code }}</span>
+          <h3 class="point-name">{{ point.name }}</h3>
+        </div>
+
+        @if (validationLabel(); as statusLabel) {
+          <span class="status-badge" [attr.data-status]="point.validationStatus">
+            {{ statusLabel }}
+          </span>
+        }
+
+        <dl class="info-list">
+          <div class="info-item">
+            <dt>Meridiano</dt>
+            <dd>{{ point.meridian }}</dd>
+          </div>
+          <div class="info-item">
+            <dt>Localización anatómica</dt>
+            <dd>{{ point.anatomicalLocation }}</dd>
+          </div>
+          <div class="info-item">
+            <dt>Descripción</dt>
+            <dd>{{ point.description }}</dd>
+          </div>
+          <div class="info-item">
+            <dt>Indicaciones</dt>
+            <dd>
+              @if (point.indications.length > 0) {
+                <ul class="indications-list">
+                  @for (indication of point.indications; track indication) {
+                    <li>{{ indication }}</li>
+                  }
+                </ul>
+              } @else {
+                <span class="muted">Sin indicaciones registradas.</span>
+              }
+            </dd>
+          </div>
+          <div class="info-item">
+            <dt>Fuente y referencias</dt>
+            <dd>{{ point.source }}</dd>
+          </div>
+        </dl>
+      </section>
+    } @else if (selectedHit(); as hit) {
+      <section class="notice-box" aria-label="Estado de datos clínicos">
+        <p class="notice-title">Sin punto clínico asociado</p>
+        <p class="notice-text">
+          La selección actual corresponde a una coordenada sobre la superficie 3D. Los datos
+          validados de acupuntura y meridianos se integrarán en una etapa posterior.
+        </p>
+      </section>
+
+      <section class="panel-section" aria-label="Estructura preparada para ficha clínica">
+        <h3 class="section-title">Ficha de punto (en preparación)</h3>
+        <dl class="info-list placeholder-list">
+          <div class="info-item">
+            <dt>Código / Nombre</dt>
+            <dd class="muted">Pendiente de datos validados</dd>
+          </div>
+          <div class="info-item">
+            <dt>Meridiano</dt>
+            <dd class="muted">Pendiente de datos validados</dd>
+          </div>
+          <div class="info-item">
+            <dt>Localización anatómica</dt>
+            <dd class="muted">Pendiente de datos validados</dd>
+          </div>
+          <div class="info-item">
+            <dt>Descripción</dt>
+            <dd class="muted">Pendiente de datos validados</dd>
+          </div>
+          <div class="info-item">
+            <dt>Indicaciones</dt>
+            <dd class="muted">Pendiente de datos validados</dd>
+          </div>
+          <div class="info-item">
+            <dt>Fuente y referencias</dt>
+            <dd class="muted">Pendiente de validación y atribución</dd>
+          </div>
+        </dl>
+      </section>
+    } @else {
+      <section class="empty-state" aria-label="Estado sin selección">
+        <p class="empty-title">Ningún punto seleccionado</p>
+        <p class="empty-text">
+          Haz clic sobre cualquier zona del modelo 3D para inspeccionar su posición superficial.
+          Cuando se incorporen puntos de acupuntura validados, aquí se mostrará su ficha completa.
+        </p>
+      </section>
+    }
+
+    @if (selectedHit(); as hit) {
+      <section class="panel-section coords-section" aria-label="Coordenadas de selección 3D">
+        <div class="section-header">
+          <h3 class="section-title">Selección 3D</h3>
+          <button
+            type="button"
+            class="clear-btn"
+            aria-label="Limpiar selección 3D"
+            (click)="onClearSelection()"
+          >
+            Limpiar
+          </button>
+        </div>
+
+        <dl class="coords-grid">
+          <dt>Malla</dt>
+          <dd>{{ hit.meshName }}</dd>
+          <dt>Local</dt>
+          <dd>
+            {{ hit.localPoint.x | number: '1.3-3' }},
+            {{ hit.localPoint.y | number: '1.3-3' }},
+            {{ hit.localPoint.z | number: '1.3-3' }}
+          </dd>
+          <dt>Mundial</dt>
+          <dd>
+            {{ hit.worldPoint.x | number: '1.3-3' }},
+            {{ hit.worldPoint.y | number: '1.3-3' }},
+            {{ hit.worldPoint.z | number: '1.3-3' }}
+          </dd>
+        </dl>
+      </section>
+    }
+  </div>
+</aside>
