@@ -36,4 +36,10 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./registro-consulta/registro-consulta').then((m) => m.RegistroConsulta),
   },
+  {
+    path: 'body',
+    loadComponent: () =>
+      import('./features/anatomy/components/anatomy-viewer/anatomy-viewer')
+        .then(m => m.AnatomyViewer)
+  },
 ];
