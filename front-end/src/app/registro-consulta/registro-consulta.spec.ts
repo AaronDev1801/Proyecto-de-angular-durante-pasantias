@@ -19,9 +19,7 @@ class AppSidebarStub {
   selector: 'app-acupuntura',
   template: '<p>Vista integrada de acupuntura</p>',
 })
-class AcupunturaStub {
-  readonly embedded = input(false);
-}
+class AcupunturaStub {}
 
 describe('RegistroConsulta', () => {
   beforeEach(async () => {
@@ -58,7 +56,6 @@ describe('RegistroConsulta', () => {
 
     expect(element.querySelector('#examenes-panel')).toBeNull();
     expect(element.querySelector('#acupuntura-panel')?.textContent).toContain('Vista integrada de acupuntura');
-    const acupuncture = fixture.debugElement.query(By.directive(AcupunturaStub)).componentInstance as AcupunturaStub;
-    expect(acupuncture.embedded()).toBe(true);
+    expect(fixture.debugElement.query(By.directive(AcupunturaStub))).not.toBeNull();
   });
 });

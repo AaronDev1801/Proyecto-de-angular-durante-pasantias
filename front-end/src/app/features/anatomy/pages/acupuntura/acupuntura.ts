@@ -1,8 +1,6 @@
-import { NgOptimizedImage } from '@angular/common';
-import { Component, computed, input, signal, viewChild } from '@angular/core';
+import { Component, computed, signal, viewChild } from '@angular/core';
 
 import { AnatomyViewer } from '../../components/anatomy-viewer/anatomy-viewer';
-import { AppSidebar, type SidebarItem } from '../../../../shared/sidebar/app-sidebar';
 
 interface CatalogPoint {
   code: string;
@@ -45,24 +43,12 @@ const CATALOG: readonly CatalogPoint[] = [
 
 @Component({
   selector: 'app-acupuntura',
-  imports: [NgOptimizedImage, AppSidebar, AnatomyViewer],
+  imports: [AnatomyViewer],
   templateUrl: './acupuntura.html',
   styleUrl: './acupuntura.scss'
 })
 export class Acupuntura {
-  readonly embedded = input(false);
   private readonly viewer = viewChild.required(AnatomyViewer);
-
-  protected readonly navItems: readonly SidebarItem[] = [
-    { label: 'Inicio', icon: 'home', route: '/' },
-    { label: 'Referencias', icon: 'taxi_alert', route: '/referencias' },
-    { label: 'Admisión', icon: 'folder', route: '/admision' },
-    { label: 'Consulta', icon: 'airline_seat_recline_normal', route: '/consulta' },
-    { label: 'Reportes', icon: 'article_person' },
-    { label: 'Reporte Nominal', icon: 'bar_chart_4_bars', route: '/reporte-nominal' },
-    { label: 'Plantillas', icon: 'draft' },
-    { label: 'Configuración', icon: 'settings' }
-  ];
 
   protected readonly query = signal('');
   protected readonly selectedCode = signal('IG4');
