@@ -65,6 +65,18 @@
             {{ acuError }}
         </div>
         }
+
+        @if (garmentError(); as garmentMessage) {
+        <div class="viewer-banner error" role="status">
+            {{ garmentMessage }}
+        </div>
+        }
+
+        @if (skinMaskError(); as skinMaskMessage) {
+        <div class="viewer-banner error" role="status">
+            {{ skinMaskMessage }}
+        </div>
+        }
         }
 
         @if (loading()) {

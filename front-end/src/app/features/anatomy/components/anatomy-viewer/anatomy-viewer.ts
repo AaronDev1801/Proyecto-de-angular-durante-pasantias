@@ -21,6 +21,7 @@ import { AcupuncturePointInfo } from '../../models/anatomy-point.model';
 import { AnatomySelectionHit, Vector3Coordinates } from '../../models/anatomy-selection.model';
 import { AcupunctureDataService } from '../../services/acupuncture-data.service';
 import { createAcupointsLayer, createMeridiansLayer } from '../../three/acupuncture-layers';
+import { removeSkinTrianglesUnderGarment } from '../../three/skin-garment-mask';
 import { AnatomyInfoPanel } from '../anatomy-info-panel/anatomy-info-panel';
 
 export type AnatomicalView = 'front' | 'back' | 'left' | 'right';
@@ -50,6 +51,8 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
   readonly acupunctureError = signal<string | null>(null);
+  readonly garmentError = signal<string | null>(null);
+  readonly skinMaskError = signal<string | null>(null);
   readonly activeView = signal<AnatomicalView | null>('front');
   readonly selectedHit = signal<AnatomySelectionHit | null>(null);
   readonly selectedPoint = signal<AcupuncturePointInfo | null>(null);
@@ -84,6 +87,7 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
   private targetControlsCenter: THREE.Vector3 | null = null;
 
   private loadedModel: THREE.Object3D | null = null;
+  private garmentModel: THREE.Object3D | null = null;
   private selectionMarker: THREE.Mesh | null = null;
   private readonly modelOffset = new THREE.Vector3();
   private acupunctureDataset: AcupunctureDataset | null = null;
@@ -276,9 +280,26 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
         model.position.sub(center);
         model.updateMatrixWorld(true);
         this.modelOffset.copy(model.position);
+        try {
+          const removedTriangles = removeSkinTrianglesUnderGarment(
+            model,
+            this.modelOffset
+          );
+          this.skinMaskError.set(
+            removedTriangles > 0
+              ? null
+              : 'No se encontró piel en la zona cubierta esperada; el recorte no se aplicó.'
+          );
+        } catch (error) {
+          console.error('Error trimming skin under garment:', error);
+          this.skinMaskError.set(
+            'No se pudo recortar la piel bajo la prenda. El modelo original se mantiene visible.'
+          );
+        }
         this.loadedModel = model;
         this.createSelectionMarker(maxDimension);
         void this.loadAcupunctureLayers();
+        void this.loadGarment();
 
         // Ajustar cámara automáticamente
         const fov = THREE.MathUtils.degToRad(
@@ -314,7 +335,6 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
         this.controls.update();
 
         this.activeView.set('front');
-        this.loading.set(false);
       },
 
       undefined,
@@ -328,6 +348,64 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
           'No se pudo cargar el modelo anatómico. Verifica la ubicación de skin.glb.'
         );
 
+        this.loading.set(false);
+      }
+    );
+  }
+
+  private loadGarment(): void {
+    const loader = new GLTFLoader();
+
+    loader.load(
+      '/models/anatomy/male/garment.glb',
+      (gltf) => {
+        if (this.isDestroyed) return;
+
+        const garment = gltf.scene;
+        const box = new THREE.Box3().setFromObject(garment);
+        const size = box.getSize(new THREE.Vector3());
+        const maxDimension = Math.max(size.x, size.y, size.z);
+
+        if (maxDimension <= 0) {
+          this.garmentError.set('La prenda anatómica no tiene dimensiones válidas.');
+          this.loading.set(false);
+          return;
+        }
+
+        const garmentMaterial = new THREE.MeshStandardMaterial({
+          color: 0xb5a58a,
+          roughness: 0.88,
+          metalness: 0,
+          side: THREE.DoubleSide
+        });
+
+        garment.traverse((object) => {
+          if (!(object instanceof THREE.Mesh)) return;
+
+          const previousMaterials = Array.isArray(object.material)
+            ? object.material
+            : [object.material];
+
+          previousMaterials.forEach((material) => this.disposeMaterial(material));
+          object.material = garmentMaterial;
+          object.renderOrder = 1;
+        });
+
+        garment.position.copy(this.modelOffset);
+        garment.updateMatrixWorld(true);
+        this.scene.add(garment);
+        this.garmentModel = garment;
+        this.garmentError.set(null);
+        this.loading.set(false);
+      },
+      undefined,
+      (error) => {
+        if (this.isDestroyed) return;
+
+        console.error('Error loading garment GLB:', error);
+        this.garmentError.set(
+          'No se pudo cargar la prenda anatómica. Verifica la ubicación de garment.glb.'
+        );
         this.loading.set(false);
       }
     );
@@ -659,6 +737,7 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
     this.controls?.removeEventListener('start', this.onControlsStart);
     this.controls?.dispose();
     this.loadedModel = null;
+    this.garmentModel = null;
     this.selectionMarker = null;
     this.acupointsGroup = null;
     this.acupointsMesh = null;
