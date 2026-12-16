@@ -207,13 +207,33 @@
                   <td>{{ r.sender }}</td>
                   <td>{{ r.status }}</td>
                   <td>
-                    <button type="button" class="options-btn" aria-label="Opciones de la referencia">
-                      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
-                        <circle cx="15" cy="8" r="2" fill="#856404" />
-                        <circle cx="15" cy="15" r="2" fill="#856404" />
-                        <circle cx="15" cy="22" r="2" fill="#856404" />
-                      </svg>
-                    </button>
+                    <div class="record-actions" (keydown.escape)="closeMenu()">
+                      <button
+                        type="button"
+                        class="options-btn"
+                        aria-label="Opciones de la referencia"
+                        aria-haspopup="menu"
+                        [attr.aria-expanded]="openMenuIndex() === $index"
+                        [attr.aria-controls]="'referencia-actions-' + $index"
+                        (click)="toggleMenu($index)"
+                      >
+                        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+                          <circle cx="15" cy="8" r="2" fill="#856404" />
+                          <circle cx="15" cy="15" r="2" fill="#856404" />
+                          <circle cx="15" cy="22" r="2" fill="#856404" />
+                        </svg>
+                      </button>
+                      @if (openMenuIndex() === $index) {
+                        <div [id]="'referencia-actions-' + $index" class="record-menu" role="menu">
+                          <button type="button" role="menuitem" (click)="newAdmission()">
+                            Nueva admisión
+                          </button>
+                          <button type="button" role="menuitem" (click)="printSheet()">
+                            Imprimir hoja
+                          </button>
+                        </div>
+                      }
+                    </div>
                   </td>
                 </tr>
               } @else {

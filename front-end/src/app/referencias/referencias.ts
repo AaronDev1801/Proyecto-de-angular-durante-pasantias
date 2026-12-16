@@ -1,5 +1,6 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { Home } from '../home/home';
 import { AppSidebar } from '../shared/sidebar/app-sidebar';
 
@@ -30,6 +31,8 @@ interface ReferenceRow {
   styleUrls: ['../consulta/consulta.scss', './referencias.scss'],
 })
 export class Referencias extends Home {
+  private readonly router = inject(Router);
+
   protected readonly columns = [
     'No. hoja origen',
     'Expediente clínico',
@@ -70,6 +73,7 @@ export class Referencias extends Home {
   protected readonly searchText = signal('');
   protected readonly status = signal('NO ADMISIONADO');
   protected readonly condition = signal('RECIBIDAS');
+  protected readonly openMenuIndex = signal<number | null>(null);
 
   protected readonly rows = signal<ReferenceRow[]>([
     {
@@ -133,6 +137,24 @@ export class Referencias extends Home {
     if (this.hasNext()) {
       this.pageIndex.update((i) => i + 1);
     }
+  }
+
+  protected toggleMenu(index: number): void {
+    this.openMenuIndex.update((openIndex) => (openIndex === index ? null : index));
+  }
+
+  protected closeMenu(): void {
+    this.openMenuIndex.set(null);
+  }
+
+  protected newAdmission(): void {
+    this.closeMenu();
+    void this.router.navigateByUrl('/admision');
+  }
+
+  protected printSheet(): void {
+    this.closeMenu();
+    window.print();
   }
 
   protected clear(): void {
