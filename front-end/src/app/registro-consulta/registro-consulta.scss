@@ -355,24 +355,6 @@
   }
 }
 
-.exam-check {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  width: fit-content;
-  color: #1e1e1e;
-  font: 400 16px/24px Roboto, sans-serif;
-  letter-spacing: 0.5px;
-  cursor: pointer;
-
-  input {
-    width: 20px;
-    height: 20px;
-    margin: 6px;
-    accent-color: #3f51b5;
-  }
-}
-
 .exam-section {
   display: flex;
   flex-direction: column;

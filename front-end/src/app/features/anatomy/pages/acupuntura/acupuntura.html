@@ -1,4 +1,5 @@
-<header class="topbar">
+@if (!embedded()) {
+  <header class="topbar">
   <img
     ngSrc="https://api.builder.io/api/v1/image/assets/TEMP/cfaeef00c74844646cc29c8646f6e113b26f6b42?width=100"
     width="50"
@@ -23,23 +24,28 @@
       />
     </svg>
   </div>
-</header>
+  </header>
+}
 
 <div class="layout">
-  <app-sidebar [items]="navItems" />
+  @if (!embedded()) {
+    <app-sidebar [items]="navItems" />
+  }
 
   <main class="body">
-    <div class="network">
-      <span class="menu-btn" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <path d="M3 12H21M3 6H21M3 18H21" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </span>
-      <p>
-        <strong>RED DE SERVICIO:</strong>
-        SILAIS MANAGUA, HOSPITAL ANTONIO LENIN FONSECA, MANAGUA, MANAGUA
-      </p>
-    </div>
+    @if (!embedded()) {
+      <div class="network">
+        <span class="menu-btn" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M3 12H21M3 6H21M3 18H21" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <p>
+          <strong>RED DE SERVICIO:</strong>
+          SILAIS MANAGUA, HOSPITAL ANTONIO LENIN FONSECA, MANAGUA, MANAGUA
+        </p>
+      </div>
+    }
 
     <div class="page-title">
       <span class="accent"></span>

@@ -1,5 +1,5 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component, computed, signal, viewChild } from '@angular/core';
+import { Component, computed, input, signal, viewChild } from '@angular/core';
 
 import { AnatomyViewer } from '../../components/anatomy-viewer/anatomy-viewer';
 import { AppSidebar, type SidebarItem } from '../../../../shared/sidebar/app-sidebar';
@@ -50,6 +50,7 @@ const CATALOG: readonly CatalogPoint[] = [
   styleUrl: './acupuntura.scss'
 })
 export class Acupuntura {
+  readonly embedded = input(false);
   private readonly viewer = viewChild.required(AnatomyViewer);
 
   protected readonly navItems: readonly SidebarItem[] = [
