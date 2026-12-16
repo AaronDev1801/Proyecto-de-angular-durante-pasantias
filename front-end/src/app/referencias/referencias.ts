@@ -1,6 +1,7 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, signal } from '@angular/core';
 import { Home } from '../home/home';
+import { AppSidebar } from '../shared/sidebar/app-sidebar';
 
 interface SelectField {
   id: string;
@@ -24,7 +25,7 @@ interface ReferenceRow {
 
 @Component({
   selector: 'app-referencias',
-  imports: [NgOptimizedImage],
+  imports: [NgOptimizedImage, AppSidebar],
   templateUrl: './referencias.html',
   styleUrls: ['../consulta/consulta.scss', './referencias.scss'],
 })

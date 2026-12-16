@@ -1,6 +1,7 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { Home } from '../home/home';
+import { AppSidebar } from '../shared/sidebar/app-sidebar';
 
 interface SelectField {
   id: string;
@@ -12,7 +13,7 @@ interface SelectField {
 
 @Component({
   selector: 'app-consulta',
-  imports: [NgOptimizedImage],
+  imports: [NgOptimizedImage, AppSidebar],
   templateUrl: './consulta.html',
   styleUrl: './consulta.scss',
 })

@@ -1,0 +1,49 @@
+<nav class="sidebar" aria-label="Principal">
+  @for (item of items(); track item.label) {
+    @if (item.route) {
+      <a
+        class="nav-item"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+        ariaCurrentWhenActive="page"
+      >
+        @if (item.viewBox && item.path) {
+          <svg
+            [attr.width]="item.width ?? 15"
+            [attr.height]="item.height ?? 15"
+            [attr.viewBox]="item.viewBox"
+            aria-hidden="true"
+          >
+            <path [attr.d]="item.path" />
+          </svg>
+        } @else if (item.icon) {
+          <span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span>
+        }
+        <span>{{ item.label }}</span>
+      </a>
+    } @else {
+      <button
+        type="button"
+        class="nav-item"
+        [class.active]="activeItem() === item.label"
+        [attr.aria-current]="activeItem() === item.label ? 'page' : null"
+        (click)="select(item.label)"
+      >
+        @if (item.viewBox && item.path) {
+          <svg
+            [attr.width]="item.width ?? 15"
+            [attr.height]="item.height ?? 15"
+            [attr.viewBox]="item.viewBox"
+            aria-hidden="true"
+          >
+            <path [attr.d]="item.path" />
+          </svg>
+        } @else if (item.icon) {
+          <span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span>
+        }
+        <span>{{ item.label }}</span>
+      </button>
+    }
+  }
+</nav>

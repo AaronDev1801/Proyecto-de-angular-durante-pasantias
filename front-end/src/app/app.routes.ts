@@ -37,6 +37,11 @@ export const routes: Routes = [
       import('./registro-consulta/registro-consulta').then((m) => m.RegistroConsulta),
   },
   {
+    path: 'acupuntura',
+    loadComponent: () =>
+      import('./features/anatomy/pages/acupuntura/acupuntura').then((m) => m.Acupuntura),
+  },
+  {
     path: 'body',
     loadComponent: () =>
       import('./features/anatomy/components/anatomy-viewer/anatomy-viewer')

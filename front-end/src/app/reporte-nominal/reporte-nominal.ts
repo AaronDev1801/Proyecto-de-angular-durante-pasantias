@@ -1,6 +1,7 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, signal } from '@angular/core';
 import { Home } from '../home/home';
+import { AppSidebar } from '../shared/sidebar/app-sidebar';
 
 interface FilterCheckbox {
   id: string;
@@ -15,7 +16,7 @@ interface SelectFilter {
 
 @Component({
   selector: 'app-reporte-nominal',
-  imports: [NgOptimizedImage],
+  imports: [NgOptimizedImage, AppSidebar],
   templateUrl: './reporte-nominal.html',
   styleUrls: ['../home/home.scss', './reporte-nominal.scss'],
 })

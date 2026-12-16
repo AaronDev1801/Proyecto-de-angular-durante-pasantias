@@ -2,7 +2,7 @@
 
     <div #viewerContainer class="viewer-container">
 
-        @if (!loading() && !error()) {
+        @if (chrome() && !loading() && !error()) {
         <div class="viewer-controls" role="toolbar" aria-label="Vistas anatómicas predefinidas">
             @for (view of viewOptions; track view.id) {
             <button
@@ -82,7 +82,7 @@
 
     </div>
 
-    @if (isPanelOpen()) {
+    @if (chrome() && isPanelOpen()) {
     <app-anatomy-info-panel
         class="viewer-side-panel"
         [selectedHit]="selectedHit()"

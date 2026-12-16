@@ -1,12 +1,13 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { Home } from '../home/home';
+import { AppSidebar } from '../shared/sidebar/app-sidebar';
 
 type PersonType = 'identificada' | 'recien-nacido';
 
 @Component({
   selector: 'app-admision',
-  imports: [NgOptimizedImage],
+  imports: [NgOptimizedImage, AppSidebar],
   templateUrl: './admision.html',
   styleUrl: './admision.scss',
 })

@@ -1,4 +1,3 @@
-
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -7,6 +6,7 @@ import {
   NgZone,
   OnDestroy,
   ViewChild,
+  input,
   output,
   signal
 } from '@angular/core';
@@ -57,7 +57,10 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
   readonly showAcupoints = signal(true);
   readonly showMeridians = signal(true);
 
+  readonly chrome = input(true);
+
   readonly selectionChange = output<AnatomySelectionHit | null>();
+  readonly pointPicked = output<string>();
 
   readonly viewOptions: readonly { id: AnatomicalView; label: string; ariaLabel: string }[] = [
     { id: 'front', label: 'Frontal', ariaLabel: 'Vista anatómica frontal' },
@@ -366,6 +369,50 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
     this.setView('front');
   }
 
+  zoomBy(factor: number): void {
+    if (this.loading() || this.error()) {
+      return;
+    }
+
+    const offset = this.camera.position.clone().sub(this.controls.target);
+    const distance = THREE.MathUtils.clamp(
+      offset.length() * factor,
+      this.controls.minDistance,
+      this.controls.maxDistance
+    );
+    offset.setLength(distance);
+    this.targetControlsCenter = this.controls.target.clone();
+    this.targetCameraPosition = this.controls.target.clone().add(offset);
+  }
+
+  focusPoint(code: string): void {
+    const dataset = this.acupunctureDataset;
+    if (!dataset || this.loading() || this.error()) {
+      return;
+    }
+
+    const point = dataset.points.find((p) => p.code === code);
+    if (!point) {
+      return;
+    }
+
+    const worldPoint = new THREE.Vector3(
+      point.position.x,
+      point.position.y,
+      point.position.z
+    ).add(this.modelOffset);
+
+    if (this.selectionMarker) {
+      this.selectionMarker.position.copy(worldPoint);
+      this.selectionMarker.visible = true;
+    }
+
+    const offset = this.camera.position.clone().sub(this.controls.target);
+    offset.setLength(Math.min(offset.length(), this.defaultCameraDistance * 0.6));
+    this.targetControlsCenter = worldPoint.clone();
+    this.targetCameraPosition = worldPoint.clone().add(offset);
+  }
+
   clearSelection(): void {
     if (this.selectionMarker) {
       this.selectionMarker.visible = false;
@@ -501,6 +548,7 @@ export class AnatomyViewer implements AfterViewInit, OnDestroy {
             this.selectedPoint.set(pointInfo);
             this.isPanelOpen.set(true);
             this.selectionChange.emit(result);
+            this.pointPicked.emit(point.code);
           });
           return;
         }

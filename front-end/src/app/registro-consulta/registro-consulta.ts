@@ -1,6 +1,7 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { Home } from '../home/home';
+import { AppSidebar } from '../shared/sidebar/app-sidebar';
 
 interface InfoField {
   label: string;
@@ -38,7 +39,7 @@ const FRECUENCIA_OPTIONS = ['1 VEZ AL DÍA', '2 VECES AL DÍA', '3 VECES AL DÍA
 
 @Component({
   selector: 'app-registro-consulta',
-  imports: [NgOptimizedImage],
+  imports: [NgOptimizedImage, AppSidebar],
   templateUrl: './registro-consulta.html',
   styleUrls: ['../consulta/consulta.scss', './registro-consulta.scss'],
 })
