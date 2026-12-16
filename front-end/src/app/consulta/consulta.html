@@ -220,14 +220,29 @@
             <span class="motive"><span class="strong">Motivo:</span> Lorem Ipsum</span>
           </div>
         </div>
-        <button type="button" class="more" aria-label="Más opciones">
-          <svg width="50" height="50" viewBox="0 0 50 50" aria-hidden="true">
-            <rect width="50" height="50" rx="25" fill="#E2DDEE" />
-            <circle cx="25" cy="11" r="3.5" fill="#3D4EAE" />
-            <circle cx="25" cy="25" r="3.5" fill="#3D4EAE" />
-            <circle cx="25" cy="39" r="3.5" fill="#3D4EAE" />
-          </svg>
-        </button>
+        <div class="record-actions" (keydown.escape)="closeMenu()">
+          <button
+            type="button"
+            class="more"
+            aria-label="Más opciones"
+            aria-haspopup="menu"
+            [attr.aria-expanded]="menuOpen()"
+            aria-controls="consulta-actions"
+            (click)="toggleMenu()"
+          >
+            <svg width="50" height="50" viewBox="0 0 50 50" aria-hidden="true">
+              <rect width="50" height="50" rx="25" fill="#E2DDEE" />
+              <circle cx="25" cy="11" r="3.5" fill="#3D4EAE" />
+              <circle cx="25" cy="25" r="3.5" fill="#3D4EAE" />
+              <circle cx="25" cy="39" r="3.5" fill="#3D4EAE" />
+            </svg>
+          </button>
+          @if (menuOpen()) {
+            <div id="consulta-actions" class="record-menu" role="menu">
+              <button type="button" role="menuitem" (click)="selectConsulta()">Seleccionar</button>
+            </div>
+          }
+        </div>
       </article>
     </section>
   </main>

@@ -392,6 +392,43 @@
   }
 }
 
+.record-actions {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+}
+
+.record-menu {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 8px);
+  z-index: 10;
+  transform: translateY(-50%);
+  min-width: 128px;
+  overflow: hidden;
+  border: 1px solid #cac4d0;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+
+  button {
+    width: 100%;
+    padding: 12px 16px;
+    border: 0;
+    background: #fff;
+    color: #20267b;
+    font: 600 14px/20px Roboto, sans-serif;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      background: #e7eaff;
+      outline: none;
+    }
+  }
+}
+
 @media (max-width: 1100px) {
   .row,
   .record-top,
