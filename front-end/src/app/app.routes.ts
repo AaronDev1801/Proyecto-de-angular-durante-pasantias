@@ -28,13 +28,16 @@ export const routes: Routes = [
       import('./reporte-nominal/reporte-nominal').then((m) => m.ReporteNominal),
   },
   {
-    path: 'esquema',
-    loadComponent: () => import('./esquema/esquema').then((m) => m.Esquema),
-  },
-  {
     path: 'consulta/registro',
     loadComponent: () =>
       import('./registro-consulta/registro-consulta').then((m) => m.RegistroConsulta),
+  },
+  {
+    path: 'consulta/registro-medicina-natural',
+    loadComponent: () =>
+      import('./registro-consulta-medicina-natural/registro-consulta-medicina-natural').then(
+        (m) => m.RegistroConsultaMedicinaNatural,
+      ),
   },
   {
     path: 'body',

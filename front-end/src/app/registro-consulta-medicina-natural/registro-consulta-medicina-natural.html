@@ -1,0 +1,191 @@
+<header class="topbar">
+  <img
+    ngSrc="https://api.builder.io/api/v1/image/assets/TEMP/cfaeef00c74844646cc29c8646f6e113b26f6b42?width=100"
+    width="50"
+    height="30"
+    alt="Vital"
+    class="logo"
+  />
+  <h1 class="title">Modulo de Consulta Externa |</h1>
+  <span class="hospital-chip">HOSPITAL ANTONIO LENIN FONSECA</span>
+  <div class="user">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span class="user-text">ROL: ADMINISTRADOR | DEVUSER</span>
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path
+        d="M16.6668 17.5V15.8333C16.6668 14.9493 16.3156 14.1014 15.6905 13.4763C15.0654 12.8512 14.2176 12.5 13.3335 12.5H6.66683C5.78277 12.5 4.93493 12.8512 4.30981 13.4763C3.68469 14.1014 3.3335 14.9493 3.3335 15.8333V17.5M13.3335 5.83333C13.3335 7.67428 11.8411 9.16667 10.0002 9.16667C8.15921 9.16667 6.66683 7.67428 6.66683 5.83333C6.66683 3.99238 8.15921 2.5 10.0002 2.5C11.8411 2.5 13.3335 3.99238 13.3335 5.83333Z"
+        stroke="white"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </div>
+</header>
+
+<div class="layout">
+  <app-sidebar [items]="[homeItem, ...navItems]" [(activeItem)]="activeNav" />
+
+  <main class="body">
+    <div class="network">
+      <span class="menu-btn" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M3 12H21M3 6H21M3 18H21" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <p>
+        <strong>RED DE SERVICIO:</strong>
+        SILAIS MANAGUA, HOSPITAL ANTONIO LENIN FONSECA, MANAGUA, MANAGUA
+      </p>
+    </div>
+
+    <div class="page-title">
+      <span class="accent"></span>
+      <h2>Registro de consulta</h2>
+    </div>
+
+    <div class="section-head">
+      <h3 class="section-title">Información del paciente</h3>
+      <span class="sheet-badge">No. Hoja: {{ sheetNumber }}</span>
+    </div>
+
+    <section class="patient-card" aria-label="Información del paciente">
+      <div class="patient-main">
+        <div class="avatar-col">
+          <div class="avatar-box">
+            <img
+              ngSrc="https://api.builder.io/api/v1/image/assets/TEMP/34695b0bbf5e20c91ed516047004ce9aa8160ef2?width=300"
+              width="150"
+              height="150"
+              alt="Foto del paciente"
+            />
+          </div>
+          <div class="expediente">
+            <span class="expediente-label">Expediente Único:</span>
+            <span class="expediente-value">
+              {{ expediente }}
+              <button type="button" class="copy-btn" aria-label="Copiar expediente único" (click)="copyExpediente()">
+                <svg width="20" height="20" viewBox="-3 -2 20 20" fill="#1d5873" aria-hidden="true">
+                  <path
+                    d="M5 13.3333C4.54167 13.3333 4.14931 13.1701 3.82292 12.8438C3.49653 12.5174 3.33333 12.125 3.33333 11.6667V1.66667C3.33333 1.20833 3.49653 0.815972 3.82292 0.489583C4.14931 0.163194 4.54167 0 5 0H12.5C12.9583 0 13.3507 0.163194 13.6771 0.489583C14.0035 0.815972 14.1667 1.20833 14.1667 1.66667V11.6667C14.1667 12.125 14.0035 12.5174 13.6771 12.8438C13.3507 13.1701 12.9583 13.3333 12.5 13.3333H5ZM5 11.6667H12.5V1.66667H5V11.6667ZM1.66667 16.6667C1.20833 16.6667 0.815972 16.5035 0.489583 16.1771C0.163194 15.8507 0 15.4583 0 15V3.33333H1.66667V15H10.8333V16.6667H1.66667Z"
+                  />
+                </svg>
+              </button>
+            </span>
+            <span class="visually-hidden" aria-live="polite">{{ copied() ? 'Expediente copiado' : '' }}</span>
+          </div>
+        </div>
+
+        <div class="info-col">
+          <dl class="info-grid">
+            @for (field of personalFields; track field.label) {
+              <div class="info-item">
+                <dt>{{ field.label }}</dt>
+                <dd>{{ field.value }}</dd>
+              </div>
+            }
+          </dl>
+          <hr class="divider" />
+          <dl class="info-grid">
+            @for (field of addressFields; track field.label) {
+              <div class="info-item">
+                <dt>{{ field.label }}</dt>
+                <dd>{{ field.value }}</dd>
+              </div>
+            }
+          </dl>
+        </div>
+      </div>
+
+      <div class="flags-row">
+        <p class="sexo"><strong>Sexo:</strong> <span>{{ sexo }}</span></p>
+        <div class="flag-box">
+          <strong>Enfermedades Crónicas:</strong>
+          <span class="badge gray">{{ chronicDiseases }}</span>
+        </div>
+        <div class="flag-box">
+          <strong>Paciente con discapacidad:</strong>
+          <span class="badge gray">{{ disability }}</span>
+        </div>
+      </div>
+
+      <div class="history">
+        <button
+          type="button"
+          class="history-toggle"
+          [attr.aria-expanded]="historyOpen()"
+          aria-controls="historial"
+          (click)="toggleHistory()"
+        >
+          <span class="history-label">Mostrar Historial de Consultas</span>
+          <svg
+            class="chevron"
+            [class.open]="historyOpen()"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="#7c7c7c"
+            aria-hidden="true"
+          >
+            <path d="M12 15.4L6 9.4L7.4 8L12 12.6L16.6 8L18 9.4L12 15.4Z" />
+          </svg>
+        </button>
+        @if (historyOpen()) {
+          <p id="historial" class="history-empty">No hay consultas anteriores registradas.</p>
+        }
+      </div>
+    </section>
+
+    <hr class="divider wide" />
+
+    <div class="actions">
+      <button type="button" class="btn light">Signos vitales</button>
+      <button type="button" class="btn pink">Pruebas de Laboratorio</button>
+      <button type="button" class="btn blue">Crear Historia Clínica</button>
+      <button type="button" class="btn pale">Imprimir Historia Clínica</button>
+    </div>
+
+    <label class="legal">
+      <input type="checkbox" [checked]="medicoLegal()" (change)="toggleMedicoLegal()" />
+      <span>Médico Legal</span>
+    </label>
+
+    <hr class="divider wide" />
+
+    <section class="doctor-card" aria-label="Médico responsable">
+      @for (item of summary; track item.label) {
+        <div class="doctor-item">
+          <span class="doctor-label">{{ item.label }}</span>
+          <strong class="doctor-value">{{ item.value }}</strong>
+        </div>
+      }
+    </section>
+
+    <section class="exam-card" aria-label="Registro de consulta">
+      <div class="exam-tabs" role="tablist" aria-label="Opciones de consulta">
+        @for (option of options; track option; let index = $index) {
+          <button
+            type="button"
+            role="tab"
+            class="exam-tab natural-option"
+            [id]="'consulta-option-' + index"
+            [attr.aria-controls]="option === 'Medicina Natural' ? 'medicina-natural-panel' : null"
+            [class.active]="activeOption() === option"
+            [attr.aria-selected]="activeOption() === option"
+            (click)="selectOption(option)"
+          >
+            <span>{{ option }}</span>
+          </button>
+        }
+      </div>
+
+      @if (activeOption() === 'Medicina Natural') {
+        <section id="medicina-natural-panel" role="tabpanel" aria-labelledby="consulta-option-1" tabindex="0">
+          <app-esquema />
+        </section>
+      }
+    </section>
+  </main>
+</div>

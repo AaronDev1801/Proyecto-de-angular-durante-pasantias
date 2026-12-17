@@ -149,7 +149,7 @@ export class Referencias extends Home {
 
   protected newAdmission(): void {
     this.closeMenu();
-    void this.router.navigateByUrl('/admision');
+    void this.router.navigateByUrl('/admision-modal');
   }
 
   protected printSheet(): void {
