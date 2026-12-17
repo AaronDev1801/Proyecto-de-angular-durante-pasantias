@@ -1,7 +1,7 @@
 <!-- gitnexus:start -->
 # GitNexus — Code Intelligence
 
-This project is indexed by GitNexus as **Proyecto-de-angular-durante-pasantias** (859 symbols, 1486 relationships, 15 execution flows).
+This project is indexed by GitNexus as **Proyecto-de-angular-durante-pasantias** (867 symbols, 1501 relationships, 15 execution flows).
 
 > Index stale? Run `node .gitnexus/run.cjs analyze --index-only`. No `.gitnexus/run.cjs`? Bootstrap with `npx`, `bunx`, or `pnpm dlx`; e.g. `bunx gitnexus@latest analyze` (#1939).
 > On query/context/impact/cypher object results, read staleness.status and branch/lastCommit. Re-analyze only for behind or diverged — current is clone HEAD, not main.
